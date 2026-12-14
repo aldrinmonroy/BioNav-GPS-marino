@@ -1,32 +1,29 @@
 {
-  "name": "BioNav GPS Marino",
+  "name": "BioNav GPS Marino — Aldrin Monroy Rospigliosi",
   "short_name": "BioNav GPS",
-  "description": "Navegador GPS costero y marino para trabajo de campo y embarcación: waypoints, track, rumbo, velocidad, exportación GPX/GeoJSON/CSV y modo noche.",
+  "description": "Aplicación web progresiva offline de navegación y registro georreferenciado WGS84 para muestreos costeros, marinos, evaluaciones y cuencas. Autor: Aldrin Monroy Rospigliosi, Ilo - Perú.",
+  "author": "Aldrin Monroy Rospigliosi, Ilo - Perú",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f4f7f6",
-  "theme_color": "#f4f7f6",
-  "lang": "es",
+  "orientation": "portrait-primary",
+  "background_color": "#090c0e",
+  "theme_color": "#090c0e",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "categories": ["navigation", "utilities", "science"],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23090c0e'/%3E%3Ccircle cx='96' cy='96' r='70' fill='none' stroke='%23f59e0b' stroke-width='6' stroke-dasharray='14 10'/%3E%3Cpath d='M96 34 L128 136 L96 112 L64 136 Z' fill='%23f59e0b'/%3E%3Ccircle cx='96' cy='96' r='10' fill='%23090c0e'/%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090c0e'/%3E%3Ccircle cx='256' cy='256' r='186' fill='none' stroke='%23f59e0b' stroke-width='14' stroke-dasharray='36 26'/%3E%3Cpath d='M256 90 L342 364 L256 300 L170 364 Z' fill='%23f59e0b'/%3E%3Ccircle cx='256' cy='256' r='26' fill='%23090c0e'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
