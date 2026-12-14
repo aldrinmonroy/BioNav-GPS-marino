@@ -1299,37 +1299,6 @@
       color: var(--text-secondary) !important;
     }
 
-    /* Ajuste del popup de Leaflet exclusivamente para pantallas estrechas */
-    @media (max-width: 640px) {
-      .leaflet-popup-content-wrapper {
-        max-width: calc(100vw - 86px) !important;
-        padding: 4px 6px !important;
-      }
-      .leaflet-popup-content {
-        margin: 4px 6px !important;
-        width: auto !important;
-        max-width: 100% !important;
-        font-size: 11px !important;
-        line-height: 1.3 !important;
-        word-break: normal;
-        overflow-wrap: break-word;
-      }
-      .leaflet-popup-content .bionav-popup-box {
-        min-width: 0 !important;
-        max-width: 100% !important;
-      }
-      .leaflet-popup-content .bionav-popup-coords {
-        white-space: nowrap !important;
-        overflow-x: auto !important;
-        font-size: 10px !important;
-      }
-      .leaflet-container a.leaflet-popup-close-button {
-        width: 20px;
-        height: 20px;
-        font: 700 15px/20px Tahoma, Verdana, sans-serif;
-      }
-    }
-
     .wpt-div-icon {
       background: transparent;
       border: none;
@@ -2491,8 +2460,6 @@
         if (!waypointMarkersLayer) return;
         waypointMarkersLayer.clearLayers();
 
-        const isNarrow = window.innerWidth <= 640;
-
         state.waypoints.forEach((wpt) => {
           const cat = getCategoryById(wpt.category);
           const marker = L.marker([wpt.lat, wpt.lon], { icon: createWaypointDivIcon(wpt) });
@@ -2511,10 +2478,10 @@
             : "";
 
           const popupHtml = `
-            <div class="bionav-popup-box" style="font-family:system-ui,sans-serif; min-width:${isNarrow ? "0" : "190px"}; color:#07121a;">
-              <div style="font-weight:900; font-size:13px; padding-right:16px;">${escapeHtml(wpt.name)}</div>
+            <div style="font-family:system-ui,sans-serif; min-width:190px; color:#07121a;">
+              <div style="font-weight:900; font-size:13px;">${escapeHtml(wpt.name)}</div>
               <div style="font-size:11px; font-weight:700; color:${wpt.color || cat.color}; margin-bottom:4px;">${escapeHtml(cat.label)}</div>
-              <div class="bionav-popup-coords" style="font-family:monospace; font-size:11px; background:#eef3f1; padding:3px 5px; border-radius:4px;">
+              <div style="font-family:monospace; font-size:11px; background:#eef3f1; padding:3px 5px; border-radius:4px;">
                 ${escapeHtml(formatCoords(wpt.lat, wpt.lon))}
               </div>
               <div style="font-size:11px; margin-top:4px;">
@@ -2528,10 +2495,7 @@
               </div>
             </div>
           `;
-          marker.bindPopup(popupHtml, {
-            maxWidth: isNarrow ? Math.max(180, window.innerWidth - 92) : 280,
-            minWidth: isNarrow ? 110 : 190
-          });
+          marker.bindPopup(popupHtml);
           marker.addTo(waypointMarkersLayer);
         });
       }
