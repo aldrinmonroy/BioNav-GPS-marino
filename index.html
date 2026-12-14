@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090c0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>BioNav GPS Marino — Aldrin Monroy Rospigliosi · Ilo - Perú</title>
+  <title>BioNav GPS Marino — ALMORO</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
   <style>
@@ -75,7 +75,6 @@
       user-select: text;
     }
 
-    /* Pantalla de inicio con fondo negro y logo */
     #appSplash {
       position: fixed;
       inset: 0;
@@ -86,7 +85,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       padding: 24px;
       text-align: center;
       transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -99,9 +98,9 @@
     }
 
     .splash-logo-ring {
-      width: 96px;
-      height: 96px;
-      border-radius: 24px;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
       background: #11161c;
       border: 2px solid #f59e0b;
       box-shadow: 0 0 28px rgba(245, 158, 11, 0.22);
@@ -111,16 +110,10 @@
     }
 
     .splash-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
       letter-spacing: 0.08em;
       color: #ffffff;
-    }
-
-    .splash-sub {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #fbbf24;
     }
 
     .splash-datum {
@@ -140,26 +133,26 @@
       background: var(--bg-app);
     }
 
-    /* Contención de popups de Leaflet en pantallas estrechas (Android) */
+    /* Popup compacto optimizado para pantallas móviles estrechas */
     .leaflet-popup {
-      max-width: calc(100vw - 24px) !important;
+      max-width: min(300px, calc(100vw - 36px)) !important;
     }
 
     .leaflet-popup-content-wrapper {
-      max-width: calc(100vw - 28px) !important;
+      max-width: min(300px, calc(100vw - 36px)) !important;
       background: var(--bg-panel-solid) !important;
       color: var(--text-main) !important;
       border: 2px solid var(--border-strong) !important;
       border-radius: 10px !important;
       box-shadow: var(--shadow-soft) !important;
-      padding: 2px !important;
+      padding: 0 !important;
     }
 
     .leaflet-popup-content {
-      margin: 8px 10px !important;
-      max-width: calc(100vw - 56px) !important;
+      margin: 7px 9px !important;
       width: auto !important;
-      min-width: 0 !important;
+      max-width: 100% !important;
+      min-width: 190px;
       overflow-wrap: break-word;
       word-break: break-word;
     }
@@ -238,13 +231,12 @@
     }
 
     .brand-subtitle {
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 800;
       color: var(--text-muted);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       margin-top: 1px;
+      letter-spacing: 0.04em;
     }
 
     .brand-led {
@@ -256,20 +248,9 @@
       flex-shrink: 0;
     }
 
-    .brand-led.live {
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    .brand-led.sim {
-      background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
-    }
-
-    .brand-led.err {
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-    }
+    .brand-led.live { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .brand-led.sim { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .brand-led.err { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
 
     .mode-switch {
       display: inline-flex;
@@ -293,27 +274,13 @@
       white-space: nowrap;
     }
 
-    .mode-switch button.active-real {
-      background: var(--accent-green);
-      color: #ffffff;
-    }
-
-    .mode-switch button.active-sim {
-      background: var(--accent-orange);
-      color: #ffffff;
-    }
+    .mode-switch button.active-real { background: var(--accent-green); color: #ffffff; }
+    .mode-switch button.active-sim { background: var(--accent-orange); color: #ffffff; }
 
     html[data-theme="night"] .mode-switch button.active-real,
-    html[data-theme="night"] .mode-switch button.active-sim {
-      color: #090c0e;
-    }
+    html[data-theme="night"] .mode-switch button.active-sim { color: #090c0e; }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .pill-btn {
       height: 30px;
@@ -334,28 +301,11 @@
       white-space: nowrap;
     }
 
-    .pill-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
+    .pill-btn:active { transform: translateY(2px); box-shadow: none; }
+    .pill-btn:hover { background: var(--bg-btn-hover); }
 
-    .pill-btn:hover {
-      background: var(--bg-btn-hover);
-    }
-
-    .top-row-2 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-      align-items: stretch;
-    }
-
-    .top-row-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 4px;
-      align-items: stretch;
-    }
+    .top-row-2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: stretch; }
+    .top-row-3 { display: grid; grid-template-columns: 1fr; gap: 4px; align-items: stretch; }
 
     .lcd-cell {
       background: var(--bg-lcd);
@@ -391,21 +341,8 @@
       text-overflow: ellipsis;
     }
 
-    .signal-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 1.5px;
-      height: 10px;
-      flex-shrink: 0;
-    }
-
-    .signal-bars i {
-      display: block;
-      width: 2.5px;
-      background: currentColor;
-      border-radius: 1px;
-    }
-
+    .signal-bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; flex-shrink: 0; }
+    .signal-bars i { display: block; width: 2.5px; background: currentColor; border-radius: 1px; }
     .signal-bars i:nth-child(1) { height: 3px; }
     .signal-bars i:nth-child(2) { height: 5.5px; }
     .signal-bars i:nth-child(3) { height: 8px; }
@@ -415,12 +352,7 @@
     .acc-fair { color: var(--accent-amber); }
     .acc-poor { color: var(--accent-red); }
 
-    .coord-box-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 1px;
-    }
+    .coord-box-row { display: flex; align-items: center; gap: 5px; margin-top: 1px; }
 
     .coord-input-readonly {
       flex: 1;
@@ -463,14 +395,8 @@
       line-height: 1.25;
     }
 
-    .copy-mini-btn:active {
-      transform: scale(0.96);
-    }
-
-    .copy-mini-btn.copied {
-      background: var(--accent-green);
-      color: #ffffff;
-    }
+    .copy-mini-btn:active { transform: scale(0.96); }
+    .copy-mini-btn.copied { background: var(--accent-green); color: #ffffff; }
 
     .unit-toggle-inline {
       border: none;
@@ -510,9 +436,7 @@
       border-color: #f59e0b;
     }
 
-    .https-warning-banner.visible {
-      display: flex;
-    }
+    .https-warning-banner.visible { display: flex; }
 
     .sim-bar {
       position: fixed;
@@ -531,9 +455,7 @@
       font-weight: 800;
     }
 
-    .sim-bar.visible {
-      display: flex;
-    }
+    .sim-bar.visible { display: flex; }
 
     .trip-hud {
       position: fixed;
@@ -561,11 +483,7 @@
       font-weight: 900;
     }
 
-    .rec-status-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .rec-status-wrap { display: flex; align-items: center; gap: 6px; }
 
     .rec-dot {
       width: 10px;
@@ -575,64 +493,23 @@
       border: 1.5px solid var(--border-strong);
     }
 
-    .rec-dot.recording {
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-      animation: pulseRec 1.1s infinite;
-    }
-
-    .rec-dot.paused {
-      background: #f59e0b;
-    }
+    .rec-dot.recording { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation: pulseRec 1.1s infinite; }
+    .rec-dot.paused { background: #f59e0b; }
 
     @keyframes pulseRec {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    .trip-metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 6px;
-    }
+    .trip-metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; }
+    .trip-metric { background: var(--bg-lcd); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 3px 6px; }
+    .trip-metric .k { font-size: 0.58rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+    .trip-metric .v { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 900; }
 
-    .trip-metric {
-      background: var(--bg-lcd);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 3px 6px;
-    }
-
-    .trip-metric .k {
-      font-size: 0.58rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .trip-metric .v {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 900;
-    }
-
-    .trip-quick-actions {
-      display: flex;
-      gap: 4px;
-      padding: 0 6px 6px 6px;
-    }
-
+    .trip-quick-actions { display: flex; gap: 4px; padding: 0 6px 6px 6px; }
     .trip-quick-actions button {
-      flex: 1;
-      padding: 5px 4px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-size: 0.68rem;
-      font-weight: 900;
-      cursor: pointer;
+      flex: 1; padding: 5px 4px; border-radius: 6px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-btn); color: var(--text-main); font-size: 0.68rem; font-weight: 900; cursor: pointer;
     }
 
     .goto-banner {
@@ -652,638 +529,238 @@
       box-shadow: var(--shadow-hard);
     }
 
-    .goto-banner.visible {
-      display: flex;
-    }
+    .goto-banner.visible { display: flex; }
 
     @media (max-width: 720px) {
-      .goto-banner {
-        left: 8px;
-        right: 58px;
-        top: calc(var(--topbar-h) + 150px);
-      }
+      .goto-banner { left: 8px; right: 58px; top: calc(var(--topbar-h) + 150px); }
     }
 
     .goto-arrow-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid var(--border-strong);
-      background: var(--bg-lcd);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-strong);
+      background: var(--bg-lcd); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    .goto-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .goto-title {
-      font-size: 0.76rem;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .goto-sub {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .goto-info { min-width: 0; flex: 1; }
+    .goto-title { font-size: 0.76rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .goto-sub { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .map-right-tools {
-      position: fixed;
-      right: 8px;
-      top: calc(var(--topbar-h) + 42px);
-      z-index: 380;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      position: fixed; right: 8px; top: calc(var(--topbar-h) + 42px); z-index: 380;
+      display: flex; flex-direction: column; gap: 6px;
     }
 
     .map-tool-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      border: 2px solid var(--border-strong);
-      background: var(--bg-panel);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.65rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: var(--shadow-hard);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.05;
-      gap: 2px;
+      width: 42px; height: 42px; border-radius: 9px; border: 2px solid var(--border-strong);
+      background: var(--bg-panel); color: var(--text-main); font-family: var(--font-sans);
+      font-size: 0.65rem; font-weight: 900; cursor: pointer; box-shadow: var(--shadow-hard);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; gap: 2px;
     }
 
-    .map-tool-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    .map-tool-btn.active {
-      background: var(--accent-orange);
-      color: #ffffff;
-    }
+    .map-tool-btn:active { transform: translateY(2px); box-shadow: none; }
+    .map-tool-btn.active { background: var(--accent-orange); color: #ffffff; }
 
     .tap-mode-hint {
-      position: fixed;
-      bottom: calc(var(--bottombar-h) + 10px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 390;
-      background: var(--accent-orange);
-      color: #ffffff;
-      border: 2px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.74rem;
-      font-weight: 900;
-      box-shadow: var(--shadow-hard);
-      display: none;
-      align-items: center;
-      gap: 8px;
-      max-width: calc(100vw - 16px);
-      white-space: nowrap;
+      position: fixed; bottom: calc(var(--bottombar-h) + 10px); left: 50%; transform: translateX(-50%);
+      z-index: 390; background: var(--accent-orange); color: #ffffff; border: 2px solid var(--border-strong);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.74rem; font-weight: 900; box-shadow: var(--shadow-hard);
+      display: none; align-items: center; gap: 8px; max-width: calc(100vw - 16px); white-space: nowrap;
     }
 
-    .tap-mode-hint.visible {
-      display: flex;
-    }
+    .tap-mode-hint.visible { display: flex; }
 
     .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: var(--bottombar-h);
-      z-index: 400;
-      background: var(--bg-panel);
-      backdrop-filter: blur(8px);
-      border-top: 2px solid var(--border-strong);
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      padding: 6px 6px;
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottombar-h); z-index: 400;
+      background: var(--bg-panel); backdrop-filter: blur(8px); border-top: 2px solid var(--border-strong);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 6px 6px;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
     }
 
     .action-btn {
-      border: 2px solid var(--border-strong);
-      border-radius: 8px;
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.64rem;
-      font-weight: 900;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      box-shadow: var(--shadow-hard);
-      padding: 2px;
-      line-height: 1.08;
-      text-align: center;
-      min-width: 0;
-      overflow: hidden;
+      border: 2px solid var(--border-strong); border-radius: 8px; background: var(--bg-btn);
+      color: var(--text-main); font-family: var(--font-sans); font-size: 0.64rem; font-weight: 900;
+      letter-spacing: 0.01em; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px; box-shadow: var(--shadow-hard);
+      padding: 2px; line-height: 1.08; text-align: center; min-width: 0; overflow: hidden;
     }
 
-    .action-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    .action-btn .ico {
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .btn-mark-wpt {
-      background: var(--accent-orange);
-      color: #ffffff;
-    }
-
-    .btn-track-rec {
-      background: var(--accent-red);
-      color: #ffffff;
-    }
-
-    .btn-track-pause {
-      background: var(--accent-amber);
-      color: #ffffff;
-    }
-
-    .btn-center-on {
-      background: var(--accent-blue);
-      color: #ffffff;
-    }
+    .action-btn:active { transform: translateY(2px); box-shadow: none; }
+    .action-btn .ico { font-size: 1rem; line-height: 1; }
+    .btn-mark-wpt { background: var(--accent-orange); color: #ffffff; }
+    .btn-track-rec { background: var(--accent-red); color: #ffffff; }
+    .btn-track-pause { background: var(--accent-amber); color: #ffffff; }
+    .btn-center-on { background: var(--accent-blue); color: #ffffff; }
 
     html[data-theme="night"] .btn-mark-wpt,
     html[data-theme="night"] .btn-track-rec,
     html[data-theme="night"] .btn-track-pause,
-    html[data-theme="night"] .btn-center-on {
-      color: #090c0e;
-    }
+    html[data-theme="night"] .btn-center-on { color: #090c0e; }
 
     .gps-drawer {
-      position: fixed;
-      top: var(--topbar-h);
-      left: 0;
-      bottom: var(--bottombar-h);
-      width: 390px;
-      max-width: calc(100vw - 12px);
-      z-index: 500;
-      background: var(--bg-panel-solid);
-      border-right: 2px solid var(--border-strong);
-      box-shadow: var(--shadow-soft);
-      transform: translateX(-104%);
-      transition: transform 0.22s ease-out;
-      display: flex;
-      flex-direction: column;
+      position: fixed; top: var(--topbar-h); left: 0; bottom: var(--bottombar-h); width: 390px;
+      max-width: calc(100vw - 12px); z-index: 500; background: var(--bg-panel-solid);
+      border-right: 2px solid var(--border-strong); box-shadow: var(--shadow-soft);
+      transform: translateX(-104%); transition: transform 0.22s ease-out; display: flex; flex-direction: column;
     }
 
-    .gps-drawer.open {
-      transform: translateX(0);
-    }
+    .gps-drawer.open { transform: translateX(0); }
 
     .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-bottom: 2px solid var(--border-strong);
-      background: var(--bg-lcd);
-      gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 10px;
+      border-bottom: 2px solid var(--border-strong); background: var(--bg-lcd); gap: 6px;
     }
 
     .drawer-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 2px solid var(--border-strong);
+      display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--border-strong);
       background: var(--bg-btn);
     }
 
     .drawer-tab {
-      padding: 9px 4px;
-      border: none;
-      border-right: 1px solid var(--border-subtle);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 900;
-      cursor: pointer;
-      text-transform: uppercase;
+      padding: 9px 4px; border: none; border-right: 1px solid var(--border-subtle); background: transparent;
+      color: var(--text-muted); font-size: 0.68rem; font-weight: 900; cursor: pointer; text-transform: uppercase;
     }
 
-    .drawer-tab:last-child {
-      border-right: none;
-    }
+    .drawer-tab:last-child { border-right: none; }
+    .drawer-tab.active { background: var(--bg-panel-solid); color: var(--text-main); box-shadow: inset 0 -3px 0 var(--accent-orange); }
 
-    .drawer-tab.active {
-      background: var(--bg-panel-solid);
-      color: var(--text-main);
-      box-shadow: inset 0 -3px 0 var(--accent-orange);
-    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .tab-pane { display: none; flex-direction: column; gap: 8px; }
+    .tab-pane.active { display: flex; }
 
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .tab-pane {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .tab-pane.active {
-      display: flex;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .field-input, .field-select, .field-textarea {
-      width: 100%;
-      min-width: 0;
-      border: 2px solid var(--border-strong);
-      border-radius: 7px;
-      background: var(--bg-lcd);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 7px 9px;
+      width: 100%; min-width: 0; border: 2px solid var(--border-strong); border-radius: 7px;
+      background: var(--bg-lcd); color: var(--text-main); font-family: var(--font-sans);
+      font-size: 0.84rem; font-weight: 700; padding: 7px 9px;
     }
 
-    .field-textarea {
-      min-height: 64px;
-      resize: vertical;
-    }
+    .field-textarea { min-height: 64px; resize: vertical; }
 
     .item-card {
-      border: 2px solid var(--border-strong);
-      border-radius: 8px;
-      background: var(--bg-btn);
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      border: 2px solid var(--border-strong); border-radius: 8px; background: var(--bg-btn);
+      padding: 8px; display: flex; flex-direction: column; gap: 5px;
     }
 
-    .item-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .item-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
     .cat-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 900;
-      color: #ffffff;
-      border: 1px solid var(--border-strong);
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 900; color: #ffffff; border: 1px solid var(--border-strong); flex-shrink: 0;
     }
 
     .item-coords {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: var(--bg-lcd);
-      padding: 3px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border-subtle);
-      overflow-wrap: anywhere;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; background: var(--bg-lcd);
+      padding: 3px 6px; border-radius: 5px; border: 1px solid var(--border-subtle); overflow-wrap: anywhere;
     }
 
-    .item-meta {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .item-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
+    .item-meta { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; line-height: 1.3; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
 
     .mini-action-btn {
-      padding: 5px 7px;
-      border-radius: 5px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-panel-solid);
-      color: var(--text-main);
-      font-size: 0.68rem;
-      font-weight: 900;
-      cursor: pointer;
+      padding: 5px 7px; border-radius: 5px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-panel-solid); color: var(--text-main); font-size: 0.68rem; font-weight: 900; cursor: pointer;
     }
 
-    .mini-action-btn.ok {
-      background: var(--accent-green);
-      color: #ffffff;
-    }
-
-    .mini-action-btn.warn {
-      background: var(--accent-amber);
-      color: #ffffff;
-    }
-
-    .mini-action-btn.danger {
-      background: var(--accent-red);
-      color: #ffffff;
-    }
+    .mini-action-btn.ok { background: var(--accent-green); color: #ffffff; }
+    .mini-action-btn.warn { background: var(--accent-amber); color: #ffffff; }
+    .mini-action-btn.danger { background: var(--accent-red); color: #ffffff; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 700;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
+      position: fixed; inset: 0; z-index: 700; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 8px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
-      width: 100%;
-      max-width: 460px;
-      max-height: 92vh;
-      background: var(--bg-panel-solid);
-      color: var(--text-main);
-      border: 2.5px solid var(--border-strong);
-      border-radius: 12px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      width: 100%; max-width: 460px; max-height: 92vh; background: var(--bg-panel-solid);
+      color: var(--text-main); border: 2.5px solid var(--border-strong); border-radius: 12px;
+      box-shadow: var(--shadow-soft); display: flex; flex-direction: column; overflow: hidden;
     }
 
     .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      background: var(--bg-lcd);
-      border-bottom: 2px solid var(--border-strong);
-      font-weight: 900;
-      font-size: 0.86rem;
-      gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; padding: 9px 11px;
+      background: var(--bg-lcd); border-bottom: 2px solid var(--border-strong); font-weight: 900; font-size: 0.86rem; gap: 6px;
     }
 
-    .modal-body {
-      padding: 10px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .modal-body { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 9px 11px;
-      border-top: 2px solid var(--border-strong);
-      background: var(--bg-lcd);
+      display: flex; justify-content: flex-end; gap: 8px; padding: 9px 11px;
+      border-top: 2px solid var(--border-strong); background: var(--bg-lcd);
     }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    @media (max-width: 360px) { .form-grid-2 { grid-template-columns: 1fr; } }
 
-    @media (max-width: 360px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
+    .field-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .field-group label, .field-sublabel { font-size: 0.68rem; font-weight: 900; text-transform: uppercase; color: var(--text-muted); }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .field-group label, .field-sublabel {
-      font-size: 0.68rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .chips-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
+    .chips-header-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .clear-chips-btn {
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      background: var(--bg-btn);
-      color: var(--text-muted);
-      font-size: 0.64rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      cursor: pointer;
+      border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg-btn);
+      color: var(--text-muted); font-size: 0.64rem; font-weight: 800; padding: 1px 6px; cursor: pointer;
     }
 
-    .clear-chips-btn:hover {
-      background: var(--bg-btn-hover);
-      color: var(--text-main);
-    }
-
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .clear-chips-btn:hover { background: var(--bg-btn-hover); color: var(--text-main); }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .chip-btn {
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-size: 0.68rem;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 4px 8px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-btn); color: var(--text-main); font-size: 0.68rem; font-weight: 800; cursor: pointer;
     }
 
-    .chip-btn.selected {
-      background: var(--accent-blue);
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px var(--border-strong);
-    }
+    .chip-btn.selected { background: var(--accent-blue); color: #ffffff; box-shadow: inset 0 0 0 1px var(--border-strong); }
+    html[data-theme="night"] .chip-btn.selected { background: var(--accent-orange); color: #090c0e; }
 
-    html[data-theme="night"] .chip-btn.selected {
-      background: var(--accent-orange);
-      color: #090c0e;
-    }
-
-    .swatch-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .swatch-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid var(--border-strong);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 0.72rem;
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border-strong);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-weight: 900; font-size: 0.72rem;
     }
 
-    .swatch-btn.selected {
-      outline: 3px solid var(--accent-orange);
-      outline-offset: 1px;
-    }
+    .swatch-btn.selected { outline: 3px solid var(--accent-orange); outline-offset: 1px; }
 
     .layer-option, .export-btn-lg {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 2px solid var(--border-strong);
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-weight: 900;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-align: left;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+      border-radius: 8px; border: 2px solid var(--border-strong); background: var(--bg-btn);
+      color: var(--text-main); font-weight: 900; font-size: 0.84rem; cursor: pointer; text-align: left; gap: 8px;
     }
 
-    .layer-option.selected {
-      background: var(--accent-blue);
-      color: #ffffff;
-    }
-
-    html[data-theme="night"] .layer-option.selected {
-      background: var(--accent-orange);
-      color: #090c0e;
-    }
+    .layer-option.selected { background: var(--accent-blue); color: #ffffff; }
+    html[data-theme="night"] .layer-option.selected { background: var(--accent-orange); color: #090c0e; }
 
     .toast {
-      position: fixed;
-      bottom: calc(var(--bottombar-h) + 12px);
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      z-index: 900;
-      background: var(--bg-panel-solid);
-      color: var(--text-main);
-      border: 2px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      box-shadow: var(--shadow-hard);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      max-width: calc(100vw - 24px);
-      text-align: center;
+      position: fixed; bottom: calc(var(--bottombar-h) + 12px); left: 50%;
+      transform: translateX(-50%) translateY(20px); z-index: 900; background: var(--bg-panel-solid);
+      color: var(--text-main); border: 2px solid var(--border-strong); border-radius: 8px;
+      padding: 8px 14px; font-size: 0.78rem; font-weight: 900; box-shadow: var(--shadow-hard);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100vw - 24px); text-align: center;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .wpt-div-icon {
-      background: transparent !important;
-      border: none !important;
-    }
-
-    .profile-canvas-wrap {
-      background: var(--bg-lcd);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 6px;
-    }
-
-    .profile-canvas-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .wpt-div-icon { background: transparent !important; border: none !important; }
+    .profile-canvas-wrap { background: var(--bg-lcd); border: 1.5px solid var(--border-strong); border-radius: 7px; padding: 6px; }
+    .profile-canvas-actions { display: flex; gap: 6px; margin-top: 6px; }
     .profile-canvas-actions button {
-      flex: 1;
-      padding: 5px 6px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-size: 0.68rem;
-      font-weight: 900;
-      cursor: pointer;
+      flex: 1; padding: 5px 6px; border-radius: 6px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-btn); color: var(--text-main); font-size: 0.68rem; font-weight: 900; cursor: pointer;
     }
-
-    .profile-canvas-actions button:hover {
-      background: var(--bg-btn-hover);
-    }
+    .profile-canvas-actions button:hover { background: var(--bg-btn-hover); }
   </style>
 </head>
 <body>
-  <!-- Inicio con fondo negro y logo para Android / iPhone -->
   <div id="appSplash" aria-hidden="true">
     <div class="splash-logo-ring">
-      <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+      <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
         <circle cx="32" cy="32" r="27" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" />
         <path d="M32 10 L44 48 L32 39 L20 48 Z" fill="#f59e0b" />
         <circle cx="32" cy="32" r="4" fill="#090c0e" />
       </svg>
     </div>
     <div class="splash-title">BIONAV GPS MARINO</div>
-    <div class="splash-sub">Aldrin Monroy Rospigliosi · Ilo - Perú</div>
-    <div class="splash-datum">DATUM WGS84 (EPSG:4326)</div>
+    <div class="splash-datum">DATUM WGS84 (EPSG:4326) · ALMORO</div>
   </div>
 
   <header class="top-hud" role="banner">
@@ -1292,7 +769,7 @@
         <span id="gpsLed" class="brand-led" title="Estado del receptor GPS"></span>
         <div class="brand-block">
           <div class="brand-title"><span>BIONAV</span></div>
-          <div class="brand-subtitle" title="Aldrin Monroy Rospigliosi · Ilo - Perú">Aldrin Monroy Rospigliosi · Ilo - Perú</div>
+          <div class="brand-subtitle" title="ALMORO · WGS84">ALMORO · WGS84</div>
         </div>
         <div class="mode-switch" role="group" aria-label="Modo de posición GPS">
           <button id="btnModeReal" class="active-real" type="button" title="Usar GPS real del dispositivo">REAL</button>
@@ -1381,22 +858,10 @@
     </div>
     <div id="tripMetricsWrap">
       <div class="trip-metrics-grid">
-        <div class="trip-metric">
-          <div class="k">DISTANCIA</div>
-          <div class="v" id="hudDist">0.00 km</div>
-        </div>
-        <div class="trip-metric">
-          <div class="k">DURACIÓN</div>
-          <div class="v" id="hudDuration">00:00:00</div>
-        </div>
-        <div class="trip-metric">
-          <div class="k">VEL MED / MÁX</div>
-          <div class="v" id="hudSpeeds">0.0 / 0.0 kn</div>
-        </div>
-        <div class="trip-metric">
-          <div class="k">VÉRTICES</div>
-          <div class="v" id="hudVertices">0 pts</div>
-        </div>
+        <div class="trip-metric"><div class="k">DISTANCIA</div><div class="v" id="hudDist">0.00 km</div></div>
+        <div class="trip-metric"><div class="k">DURACIÓN</div><div class="v" id="hudDuration">00:00:00</div></div>
+        <div class="trip-metric"><div class="k">VEL MED / MÁX</div><div class="v" id="hudSpeeds">0.0 / 0.0 kn</div></div>
+        <div class="trip-metric"><div class="k">VÉRTICES</div><div class="v" id="hudVertices">0 pts</div></div>
       </div>
       <div class="trip-quick-actions" id="tripQuickBtns" style="display:none;">
         <button id="btnHudPauseResume" type="button">PAUSAR</button>
@@ -1426,19 +891,11 @@
     <button id="btnImportData" class="map-tool-btn" type="button" title="Importar GPX, GeoJSON o CSV">
       <span>📥</span><span>IMP</span>
     </button>
-    <input id="importFileInput" type="file" accept=".gpx,.geojson,.json,.csv,.xml" style="display:none;" />
-    <button id="btnZoomIn" class="map-tool-btn" type="button" title="Acercar mapa">
-      <span style="font-size:1.1rem;">+</span>
-    </button>
-    <button id="btnZoomOut" class="map-tool-btn" type="button" title="Alejar mapa">
-      <span style="font-size:1.1rem;">−</span>
-    </button>
-    <button id="btnTapMarkMode" class="map-tool-btn" type="button" title="Tocar un punto en el mapa para marcar waypoint">
-      <span>📍</span><span>TOCAR</span>
-    </button>
-    <button id="btnMeasureReset" class="map-tool-btn" type="button" title="Ajustar vista a track y waypoints">
-      <span>⤢</span><span>AJUSTE</span>
-    </button>
+    <input id="importFileInput" type="file" accept=".gpx,.geojson,.json,.csv,.xml,application/gpx+xml,application/xml,text/xml" style="display:none;" />
+    <button id="btnZoomIn" class="map-tool-btn" type="button" title="Acercar mapa"><span style="font-size:1.1rem;">+</span></button>
+    <button id="btnZoomOut" class="map-tool-btn" type="button" title="Alejar mapa"><span style="font-size:1.1rem;">−</span></button>
+    <button id="btnTapMarkMode" class="map-tool-btn" type="button" title="Tocar un punto en el mapa para marcar waypoint"><span>📍</span><span>TOCAR</span></button>
+    <button id="btnMeasureReset" class="map-tool-btn" type="button" title="Ajustar vista a track y waypoints"><span>⤢</span><span>AJUSTE</span></button>
   </div>
 
   <div id="tapModeHint" class="tap-mode-hint">
@@ -1449,28 +906,18 @@
   <main id="map" role="main" aria-label="Mapa de navegación"></main>
 
   <nav class="bottom-bar" aria-label="Acciones principales">
-    <button id="btnMarkWpt" class="action-btn btn-mark-wpt" type="button">
-      <span class="ico">✚</span><span>MARCAR</span>
-    </button>
-    <button id="btnTrackMain" class="action-btn" type="button">
-      <span class="ico">⏺</span><span id="trackBtnLabel">TRACK</span>
-    </button>
-    <button id="btnCenterMe" class="action-btn btn-center-on" type="button">
-      <span class="ico">⌖</span><span id="centerBtnLabel">CENTRAR</span>
-    </button>
-    <button id="btnLayers" class="action-btn" type="button">
-      <span class="ico">🗺</span><span id="layersBtnLabel">CAPAS</span>
-    </button>
-    <button id="btnExport" class="action-btn" type="button">
-      <span class="ico">💾</span><span>EXPORTAR</span>
-    </button>
+    <button id="btnMarkWpt" class="action-btn btn-mark-wpt" type="button"><span class="ico">✚</span><span>MARCAR</span></button>
+    <button id="btnTrackMain" class="action-btn" type="button"><span class="ico">⏺</span><span id="trackBtnLabel">TRACK</span></button>
+    <button id="btnCenterMe" class="action-btn btn-center-on" type="button"><span class="ico">⌖</span><span id="centerBtnLabel">CENTRAR</span></button>
+    <button id="btnLayers" class="action-btn" type="button"><span class="ico">🗺</span><span id="layersBtnLabel">CAPAS</span></button>
+    <button id="btnExport" class="action-btn" type="button"><span class="ico">💾</span><span>EXPORTAR</span></button>
   </nav>
 
   <section id="gpsDrawer" class="gps-drawer" aria-label="Panel de Waypoints, Track e Historial">
     <div class="drawer-header">
       <div>
         <strong>REGISTRO DE CAMPO</strong>
-        <div class="brand-subtitle">Aldrin Monroy Rospigliosi · Ilo - Perú · WGS84</div>
+        <div class="brand-subtitle">WGS84 · EPSG:4326</div>
       </div>
       <button id="btnCloseDrawer" class="pill-btn" style="height:28px;" type="button">✕ CERRAR</button>
     </div>
@@ -1541,10 +988,7 @@
         <input type="hidden" id="wptEditId" />
 
         <div class="lcd-cell" style="padding:7px 9px; gap:5px;">
-          <div class="lcd-label">
-            <span>COORDENADAS · DATUM WGS84</span>
-            <span id="wptSourceTag">GPS</span>
-          </div>
+          <div class="lcd-label"><span>COORDENADAS · DATUM WGS84</span><span id="wptSourceTag">GPS</span></div>
           <div class="lcd-value" id="wptModalCoords" style="font-size:0.74rem;">---</div>
           <div class="form-grid-2">
             <div class="field-group">
@@ -1627,20 +1071,11 @@
   <!-- MODAL CAPAS -->
   <div id="modalLayers" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-header">
-        <span>CAPAS BASE Y CARTA</span>
-        <button class="pill-btn" type="button" onclick="closeModal('modalLayers')">✕</button>
-      </div>
+      <div class="modal-header"><span>CAPAS BASE Y CARTA</span><button class="pill-btn" type="button" onclick="closeModal('modalLayers')">✕</button></div>
       <div class="modal-body">
-        <button class="layer-option" data-layer="osm" type="button">
-          <div><div>Costero / Callejero (OSM)</div><small style="font-weight:600; opacity:0.8;">Línea de costa, puertos, accesos y vías</small></div><span>🗺</span>
-        </button>
-        <button class="layer-option" data-layer="satellite" type="button">
-          <div><div>Satélite / Híbrido Costero</div><small style="font-weight:600; opacity:0.8;">Imágenes aéreas para arrecifes, playas e islotes</small></div><span>🛰</span>
-        </button>
-        <button class="layer-option" data-layer="offline" type="button">
-          <div><div>Carta Cuadrícula (100% Offline)</div><small style="font-weight:600; opacity:0.8;">Grilla geográfica sin internet ni saturación visual</small></div><span>🧭</span>
-        </button>
+        <button class="layer-option" data-layer="osm" type="button"><div><div>Costero / Callejero (OSM)</div><small style="font-weight:600; opacity:0.8;">Línea de costa, puertos, accesos y vías</small></div><span>🗺</span></button>
+        <button class="layer-option" data-layer="satellite" type="button"><div><div>Satélite / Híbrido Costero</div><small style="font-weight:600; opacity:0.8;">Imágenes aéreas para arrecifes, playas e islotes</small></div><span>🛰</span></button>
+        <button class="layer-option" data-layer="offline" type="button"><div><div>Carta Cuadrícula (100% Offline)</div><small style="font-weight:600; opacity:0.8;">Grilla geográfica sin internet ni saturación visual</small></div><span>🧭</span></button>
       </div>
     </div>
   </div>
@@ -1648,10 +1083,7 @@
   <!-- MODAL EXPORTAR -->
   <div id="modalExport" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-header">
-        <span>EXPORTAR (WGS84)</span>
-        <button class="pill-btn" type="button" onclick="closeModal('modalExport')">✕</button>
-      </div>
+      <div class="modal-header"><span>EXPORTAR (WGS84)</span><button class="pill-btn" type="button" onclick="closeModal('modalExport')">✕</button></div>
       <div class="modal-body">
         <div class="lcd-cell" style="padding:8px 10px;">
           <div class="lcd-label"><span>RESUMEN DE SESIÓN · DATUM WGS84</span></div>
@@ -1661,15 +1093,9 @@
           <label for="exportFilenameInput">Nombre base del archivo</label>
           <input id="exportFilenameInput" class="field-input" type="text" value="BioNav_Salida" />
         </div>
-        <button id="btnDlGpx" class="export-btn-lg" type="button">
-          <div><div>GPX Estándar (.gpx)</div><small style="font-weight:600; opacity:0.8;">Garmin BaseCamp, QGIS, ArcGIS y GPS de mano</small></div><span>⬇ GPX</span>
-        </button>
-        <button id="btnDlGeojson" class="export-btn-lg" type="button">
-          <div><div>GeoJSON (.geojson)</div><small style="font-weight:600; opacity:0.8;">QGIS, R (sf::st_read) y Python (geopandas)</small></div><span>⬇ JSON</span>
-        </button>
-        <button id="btnDlCsv" class="export-btn-lg" type="button">
-          <div><div>Tabla CSV (.csv)</div><small style="font-weight:600; opacity:0.8;">Excel con columnas estándar y UTF-8 BOM</small></div><span>⬇ CSV</span>
-        </button>
+        <button id="btnDlGpx" class="export-btn-lg" type="button"><div><div>GPX Estándar (.gpx)</div><small style="font-weight:600; opacity:0.8;">Garmin BaseCamp, QGIS, ArcGIS y GPS de mano</small></div><span>⬇ GPX</span></button>
+        <button id="btnDlGeojson" class="export-btn-lg" type="button"><div><div>GeoJSON (.geojson)</div><small style="font-weight:600; opacity:0.8;">QGIS, R (sf::st_read) y Python (geopandas)</small></div><span>⬇ JSON</span></button>
+        <button id="btnDlCsv" class="export-btn-lg" type="button"><div><div>Tabla CSV (.csv)</div><small style="font-weight:600; opacity:0.8;">Excel con columnas estándar y UTF-8 BOM</small></div><span>⬇ CSV</span></button>
       </div>
     </div>
   </div>
@@ -1701,26 +1127,11 @@
       ];
 
       const FALLBACK_PROFILES = {
-        costero: {
-          label: "Costero",
-          chips: ["Intermareal arenoso", "Intermareal rocoso", "Línea de marea", "Berma / playa", "Basura plástica"]
-        },
-        marino_pesca: {
-          label: "Marino / Pesca",
-          chips: ["Zona de pesca / Cala", "Zona de bajeríos", "Fondeo", "Deriva", "CTD / TSM"]
-        },
-        evaluaciones: {
-          label: "Evaluaciones / Monitoreos",
-          chips: ["Cuadrante / Transecto", "Banco natural", "Submareal somero", "Fondo duro", "Fondo arenoso"]
-        },
-        cuenca: {
-          label: "Cuenca / Fauna",
-          chips: ["Desembocadura", "Ribera / cauce", "Avistamiento fauna", "Humedal / estuario"]
-        },
-        general: {
-          label: "General",
-          chips: ["Punto de control", "Observación", "Acceso", "Muestra"]
-        }
+        costero: { label: "Costero", chips: ["Intermareal arenoso", "Intermareal rocoso", "Línea de marea", "Berma / playa", "Basura plástica"] },
+        marino_pesca: { label: "Marino / Pesca", chips: ["Zona de pesca / Cala", "Zona de bajeríos", "Fondeo", "Deriva", "CTD / TSM"] },
+        evaluaciones: { label: "Evaluaciones / Monitoreos", chips: ["Cuadrante / Transecto", "Banco natural", "Submareal somero", "Fondo duro", "Fondo arenoso"] },
+        cuenca: { label: "Cuenca / Fauna", chips: ["Desembocadura", "Ribera / cauce", "Avistamiento fauna", "Humedal / estuario"] },
+        general: { label: "General", chips: ["Punto de control", "Observación", "Acceso", "Muestra"] }
       };
 
       const SWATCH_COLORS = ["#059669", "#9333ea", "#0d9488", "#4f46e5", "#0284c7", "#dc2626", "#2563eb", "#15803d", "#d97706", "#0891b2", "#0f172a"];
@@ -1748,37 +1159,18 @@
       ];
 
       const state = {
-        theme: "day",
-        coordFormat: "DDM",
-        speedUnit: "kn",
-        baseLayer: "osm",
-        followMe: true,
-        tapMarkMode: false,
-        gpsMode: "searching",
-        simActive: false,
-        simSpeedMult: 1,
-        httpsWarningDismissed: false,
-        currentPos: null,
-        prevPos: null,
-        trackStatus: "idle",
-        activeTrack: [],
-        trackDistanceKm: 0,
-        trackDurationMs: 0,
-        trackMaxSpeedMps: 0,
-        lastTrackTickMs: null,
-        waypoints: [],
-        gotoWaypointId: null,
-        history: [],
-        loadedHistoryOverlayId: null
+        theme: "day", coordFormat: "DDM", speedUnit: "kn", baseLayer: "osm",
+        followMe: true, tapMarkMode: false, gpsMode: "searching", simActive: false, simSpeedMult: 1,
+        httpsWarningDismissed: false, currentPos: null, prevPos: null,
+        trackStatus: "idle", activeTrack: [], trackDistanceKm: 0, trackDurationMs: 0, trackMaxSpeedMps: 0, lastTrackTickMs: null,
+        waypoints: [], gotoWaypointId: null, history: [], loadedHistoryOverlayId: null
       };
 
       let watchId = null, simTimerId = null, simSegIdx = 0, simSegProgress = 0;
       let pendingWptCoords = null, selectedSwatchColor = CATEGORIES[0].color, wakeLockSentinel = null;
 
       function getProfileCatalog() {
-        if (typeof PERFILES_MUESTREO !== "undefined" && PERFILES_MUESTREO && typeof PERFILES_MUESTREO === "object") {
-          return PERFILES_MUESTREO;
-        }
+        if (typeof PERFILES_MUESTREO !== "undefined" && PERFILES_MUESTREO && typeof PERFILES_MUESTREO === "object") return PERFILES_MUESTREO;
         return FALLBACK_PROFILES;
       }
 
@@ -1789,33 +1181,18 @@
       function toDeg(rad) { return (rad * 180) / Math.PI; }
 
       function toLocalISOString(msOrDate = Date.now()) {
-        const d = new Date(msOrDate);
-        const pad = (n) => String(n).padStart(2, "0");
-        const offsetMin = -d.getTimezoneOffset();
-        const sign = offsetMin >= 0 ? "+" : "-";
-        const absMin = Math.abs(offsetMin);
-        const offH = pad(Math.floor(absMin / 60));
-        const offM = pad(absMin % 60);
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${offH}:${offM}`;
+        const d = new Date(msOrDate), pad = (n) => String(n).padStart(2, "0");
+        const offsetMin = -d.getTimezoneOffset(), sign = offsetMin >= 0 ? "+" : "-", absMin = Math.abs(offsetMin);
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(Math.floor(absMin / 60))}:${pad(absMin % 60)}`;
       }
 
-      function formatLocalDatePart(msOrDate = Date.now()) {
-        return toLocalISOString(msOrDate).slice(0, 10);
-      }
-
-      function formatLocalHM(msOrDate = Date.now()) {
-        return toLocalISOString(msOrDate).slice(0, 16).replace("T", " ");
-      }
-
-      function formatLocalClockHMS(msOrDate = Date.now()) {
-        return toLocalISOString(msOrDate).slice(11, 19);
-      }
+      function formatLocalDatePart(msOrDate = Date.now()) { return toLocalISOString(msOrDate).slice(0, 10); }
+      function formatLocalHM(msOrDate = Date.now()) { return toLocalISOString(msOrDate).slice(0, 16).replace("T", " "); }
+      function formatLocalClockHMS(msOrDate = Date.now()) { return toLocalISOString(msOrDate).slice(11, 19); }
 
       function calcDistanceKm(lat1, lon1, lat2, lon2) {
         if (lat1 === lat2 && lon1 === lon2) return 0;
-        if (typeof turf !== "undefined" && turf.distance) {
-          return turf.distance(turf.point([lon1, lat1]), turf.point([lon2, lat2]), { units: "kilometers" });
-        }
+        if (typeof turf !== "undefined" && turf.distance) return turf.distance(turf.point([lon1, lat1]), turf.point([lon2, lat2]), { units: "kilometers" });
         const R = 6371.0088, dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
         const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
         return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
@@ -1823,9 +1200,7 @@
 
       function calcBearingDeg(lat1, lon1, lat2, lon2) {
         if (lat1 === lat2 && lon1 === lon2) return 0;
-        if (typeof turf !== "undefined" && turf.bearing) {
-          return (turf.bearing(turf.point([lon1, lat1]), turf.point([lon2, lat2])) + 360) % 360;
-        }
+        if (typeof turf !== "undefined" && turf.bearing) return (turf.bearing(turf.point([lon1, lat1]), turf.point([lon2, lat2])) + 360) % 360;
         const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
         const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
         return (toDeg(Math.atan2(y, x)) + 360) % 360;
@@ -1833,13 +1208,9 @@
 
       function calcPolygonAreaM2(points) {
         if (!Array.isArray(points) || points.length < 3) return 0;
-        const ring = points.map((p) => [p.lon, p.lat]);
-        ring.push([points[0].lon, points[0].lat]);
-        if (typeof turf !== "undefined" && turf.area) {
-          try { return turf.area(turf.polygon([ring])); } catch (e) {}
-        }
-        const R = 6378137.0;
-        let area = 0;
+        const ring = points.map((p) => [p.lon, p.lat]); ring.push([points[0].lon, points[0].lat]);
+        if (typeof turf !== "undefined" && turf.area) { try { return turf.area(turf.polygon([ring])); } catch (e) {} }
+        const R = 6378137.0; let area = 0;
         for (let i = 0; i < ring.length - 1; i++) {
           const [lon1, lat1] = ring[i], [lon2, lat2] = ring[i + 1];
           area += toRad(lon2 - lon1) * (2 + Math.sin(toRad(lat1)) + Math.sin(toRad(lat2)));
@@ -1847,17 +1218,9 @@
         return Math.abs((area * R * R) / 2);
       }
 
-      function formatArea(areaM2) {
-        if (areaM2 < 10000) return `${Math.round(areaM2).toLocaleString()} m²`;
-        return `${(areaM2 / 10000).toFixed(2)} ha (${(areaM2 / 1e6).toFixed(3)} km²)`;
-      }
+      function formatArea(areaM2) { return areaM2 < 10000 ? `${Math.round(areaM2).toLocaleString()} m²` : `${(areaM2 / 10000).toFixed(2)} ha (${(areaM2 / 1e6).toFixed(3)} km²)`; }
+      function getCompassCardinal(deg) { return ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"][Math.round(((deg % 360) / 22.5)) % 16]; }
 
-      function getCompassCardinal(deg) {
-        const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
-        return dirs[Math.round(((deg % 360) / 22.5)) % 16];
-      }
-
-      // Conversión UTM sobre elipsoide WGS84
       function latLonToUTM(lat, lon) {
         if (lat < -80 || lat > 84) return "Fuera de rango UTM";
         const a = 6378137.0, f = 1 / 298.257223563, k0 = 0.9996, e2 = 2 * f - f * f, ep2 = e2 / (1 - e2);
@@ -1907,62 +1270,34 @@
       function formatDistanceShort(km) { return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(2)} km`; }
       function getCategoryById(id) { return CATEGORIES.find((c) => c.id === id) || CATEGORIES.find((c) => c.id === "punto_general") || CATEGORIES[0]; }
       function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-
-      function getCategoriesForProfile(profileKey) {
-        const matches = CATEGORIES.filter((c) => c.profile === profileKey);
-        if (matches.length > 0) return matches;
-        return CATEGORIES.filter((c) => c.id === "punto_general");
-      }
+      function getCategoriesForProfile(profileKey) { const matches = CATEGORIES.filter((c) => c.profile === profileKey); return matches.length > 0 ? matches : CATEGORIES.filter((c) => c.id === "punto_general"); }
 
       function populateCategorySelects() {
         const filterSel = document.getElementById("wptCatFilter");
         filterSel.innerHTML = `<option value="ALL">Todas</option>`;
-        CATEGORIES.forEach((c) => {
-          const o2 = document.createElement("option");
-          o2.value = c.id;
-          o2.textContent = `${c.prefix} · ${c.label}`;
-          filterSel.appendChild(o2);
-        });
+        CATEGORIES.forEach((c) => { const o2 = document.createElement("option"); o2.value = c.id; o2.textContent = `${c.prefix} · ${c.label}`; filterSel.appendChild(o2); });
         rebuildCategoryOptionsForProfile(activeProfileKey, null);
       }
 
       function rebuildCategoryOptionsForProfile(profileKey, desiredCatId = null, updateColor = true) {
         const modalSel = document.getElementById("wptCatSelect");
         if (!modalSel) return;
-        const profCats = getCategoriesForProfile(profileKey);
-        const generalCat = getCategoryById("punto_general");
-        const orderedCats = [...profCats];
-        if (!orderedCats.some((c) => c.id === generalCat.id)) {
-          orderedCats.push(generalCat);
-        }
-
+        const profCats = getCategoriesForProfile(profileKey), generalCat = getCategoryById("punto_general"), orderedCats = [...profCats];
+        if (!orderedCats.some((c) => c.id === generalCat.id)) orderedCats.push(generalCat);
         modalSel.innerHTML = "";
-        orderedCats.forEach((c) => {
-          const opt = document.createElement("option");
-          opt.value = c.id;
-          opt.textContent = `${c.prefix} — ${c.label}`;
-          modalSel.appendChild(opt);
-        });
-
+        orderedCats.forEach((c) => { const opt = document.createElement("option"); opt.value = c.id; opt.textContent = `${c.prefix} — ${c.label}`; modalSel.appendChild(opt); });
         let selectedCat = orderedCats[0];
         if (desiredCatId) {
           const found = orderedCats.find((c) => c.id === desiredCatId) || CATEGORIES.find((c) => c.id === desiredCatId);
           if (found) {
             if (!orderedCats.some((c) => c.id === found.id)) {
-              const extraOpt = document.createElement("option");
-              extraOpt.value = found.id;
-              extraOpt.textContent = `${found.prefix} — ${found.label}`;
-              modalSel.appendChild(extraOpt);
+              const extraOpt = document.createElement("option"); extraOpt.value = found.id; extraOpt.textContent = `${found.prefix} — ${found.label}`; modalSel.appendChild(extraOpt);
             }
             selectedCat = found;
           }
         }
-
         modalSel.value = selectedCat.id;
-        if (updateColor) {
-          selectedSwatchColor = selectedCat.color;
-          renderSwatches();
-        }
+        if (updateColor) { selectedSwatchColor = selectedCat.color; renderSwatches(); }
         return selectedCat;
       }
 
@@ -1970,162 +1305,94 @@
         const cleanPrefix = String(prefix || "WPT").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "WPT";
         const regex = new RegExp(`^${cleanPrefix}[-_ ]?0*(\\d+)$`, "i");
         let maxNum = 0;
-
         (waypointsList || []).forEach((wpt) => {
-          const code = String((wpt && (wpt.name || wpt.codigo)) || "").trim();
-          const m = code.match(regex);
-          if (m) {
-            const num = parseInt(m[1], 10);
-            if (!Number.isNaN(num) && num > maxNum) maxNum = num;
-          }
+          const code = String((wpt && (wpt.name || wpt.codigo)) || "").trim(), m = code.match(regex);
+          if (m) { const num = parseInt(m[1], 10); if (!Number.isNaN(num) && num > maxNum) maxNum = num; }
         });
-
         return `${cleanPrefix}-${String(maxNum + 1).padStart(2, "0")}`;
       }
 
       function populateProfileSelect() {
-        const sel = document.getElementById("wptProfileSelect");
-        if (!sel) return;
-        const catalog = getProfileCatalog();
-        sel.innerHTML = "";
-        Object.entries(catalog).forEach(([key, prof]) => {
-          const opt = document.createElement("option");
-          opt.value = key;
-          opt.textContent = (prof && prof.label) ? prof.label : key;
-          sel.appendChild(opt);
-        });
-        if (!catalog[activeProfileKey]) {
-          activeProfileKey = Object.keys(catalog)[0] || "costero";
-        }
+        const sel = document.getElementById("wptProfileSelect"); if (!sel) return;
+        const catalog = getProfileCatalog(); sel.innerHTML = "";
+        Object.entries(catalog).forEach(([key, prof]) => { const opt = document.createElement("option"); opt.value = key; opt.textContent = (prof && prof.label) ? prof.label : key; sel.appendChild(opt); });
+        if (!catalog[activeProfileKey]) activeProfileKey = Object.keys(catalog)[0] || "costero";
         sel.value = activeProfileKey;
       }
 
-      function getProfileLabel(profileKey) {
-        const catalog = getProfileCatalog();
-        if (catalog[profileKey] && catalog[profileKey].label) {
-          return catalog[profileKey].label;
-        }
-        return "General";
-      }
-
-      function getProfileChips(profileKey) {
-        const catalog = getProfileCatalog();
-        if (catalog[profileKey] && Array.isArray(catalog[profileKey].chips)) {
-          return catalog[profileKey].chips;
-        }
-        return [];
-      }
+      function getProfileLabel(profileKey) { const catalog = getProfileCatalog(); return (catalog[profileKey] && catalog[profileKey].label) ? catalog[profileKey].label : "General"; }
+      function getProfileChips(profileKey) { const catalog = getProfileCatalog(); return (catalog[profileKey] && Array.isArray(catalog[profileKey].chips)) ? catalog[profileKey].chips : []; }
 
       function inferPrefixFromCategory(catObj, profileKey = activeProfileKey) {
-        if (catObj && catObj.prefix) {
-          return catObj.prefix.slice(0, 3).toUpperCase();
-        }
+        if (catObj && catObj.prefix) return catObj.prefix.slice(0, 3).toUpperCase();
         if (profileKey === "general") return "WPT";
         const firstProfCat = getCategoriesForProfile(profileKey)[0];
         return (firstProfCat && firstProfCat.prefix ? firstProfCat.prefix : "WPT").slice(0, 3).toUpperCase();
       }
 
       function getSuggestedCodeForCurrentForm() {
-        const catSel = document.getElementById("wptCatSelect");
-        const catObj = catSel ? getCategoryById(catSel.value) : CATEGORIES[0];
-        const prefix = inferPrefixFromCategory(catObj, activeProfileKey);
-        return getNextCorrelativeCode(prefix, state.waypoints);
+        const catSel = document.getElementById("wptCatSelect"), catObj = catSel ? getCategoryById(catSel.value) : CATEGORIES[0];
+        return getNextCorrelativeCode(inferPrefixFromCategory(catObj, activeProfileKey), state.waypoints);
       }
 
       function refreshAutoWaypointCodeIfNeeded() {
-        const editId = document.getElementById("wptEditId").value;
-        const nameInput = document.getElementById("wptNameInput");
+        const editId = document.getElementById("wptEditId").value, nameInput = document.getElementById("wptNameInput");
         if (editId || !nameInput) return;
         if (nameInput.dataset.userEdited === "true" && nameInput.value.trim() !== "") return;
-        nameInput.value = getSuggestedCodeForCurrentForm();
-        nameInput.dataset.userEdited = "false";
+        nameInput.value = getSuggestedCodeForCurrentForm(); nameInput.dataset.userEdited = "false";
       }
 
       function appendChipToTempField(chipLabel) {
-        const tempInput = document.getElementById("wptTempInput");
-        if (!tempInput) return;
+        const tempInput = document.getElementById("wptTempInput"); if (!tempInput) return;
         const currentParts = tempInput.value.split("·").map((s) => s.trim()).filter(Boolean);
-        if (!currentParts.includes(chipLabel)) {
-          tempInput.value = currentParts.length ? `${tempInput.value} · ${chipLabel}` : chipLabel;
-        }
+        if (!currentParts.includes(chipLabel)) tempInput.value = currentParts.length ? `${tempInput.value} · ${chipLabel}` : chipLabel;
       }
 
       function renderProfileChipsUI() {
-        const container = document.getElementById("profileChipsContainer");
-        if (!container) return;
-        const chips = getProfileChips(activeProfileKey);
-        container.innerHTML = "";
-
+        const container = document.getElementById("profileChipsContainer"); if (!container) return;
+        const chips = getProfileChips(activeProfileKey); container.innerHTML = "";
         chips.forEach((chipLabel) => {
-          const isSel = selectedProfileChips.has(chipLabel);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip-btn" + (isSel ? " selected" : "");
-          btn.textContent = chipLabel;
+          const isSel = selectedProfileChips.has(chipLabel), btn = document.createElement("button");
+          btn.type = "button"; btn.className = "chip-btn" + (isSel ? " selected" : ""); btn.textContent = chipLabel;
           btn.setAttribute("aria-pressed", isSel ? "true" : "false");
-
           btn.addEventListener("click", () => {
-            if (selectedProfileChips.has(chipLabel)) {
-              selectedProfileChips.delete(chipLabel);
-              btn.classList.remove("selected");
-              btn.setAttribute("aria-pressed", "false");
-            } else {
-              selectedProfileChips.add(chipLabel);
-              btn.classList.add("selected");
-              btn.setAttribute("aria-pressed", "true");
-              appendChipToTempField(chipLabel);
-            }
+            if (selectedProfileChips.has(chipLabel)) { selectedProfileChips.delete(chipLabel); btn.classList.remove("selected"); btn.setAttribute("aria-pressed", "false"); }
+            else { selectedProfileChips.add(chipLabel); btn.classList.add("selected"); btn.setAttribute("aria-pressed", "true"); appendChipToTempField(chipLabel); }
           });
-
           container.appendChild(btn);
         });
       }
 
       function syncProfileSelector(profileKey, options = {}) {
-        const { desiredCatId = null, updateColor = true, rebuildCats = true } = options;
-        const catalog = getProfileCatalog();
+        const { desiredCatId = null, updateColor = true, rebuildCats = true } = options, catalog = getProfileCatalog();
         activeProfileKey = catalog[profileKey] ? profileKey : (Object.keys(catalog)[0] || "costero");
         if (typeof guardarPerfilActivo === "function") guardarPerfilActivo(activeProfileKey);
-        const sel = document.getElementById("wptProfileSelect");
-        if (sel) sel.value = activeProfileKey;
-        if (rebuildCats) {
-          rebuildCategoryOptionsForProfile(activeProfileKey, desiredCatId, updateColor);
-        }
+        const sel = document.getElementById("wptProfileSelect"); if (sel) sel.value = activeProfileKey;
+        if (rebuildCats) rebuildCategoryOptionsForProfile(activeProfileKey, desiredCatId, updateColor);
         renderProfileChipsUI();
       }
 
       function copyTextRobust(text, onSuccess, onManualFallback) {
-        const str = String(text ?? "");
-        if (!str) return;
+        const str = String(text ?? ""); if (!str) return;
         const execCommandFallback = () => {
           try {
-            const ta = document.createElement("textarea");
-            ta.value = str; ta.setAttribute("readonly", "");
+            const ta = document.createElement("textarea"); ta.value = str; ta.setAttribute("readonly", "");
             ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0.01"; ta.style.pointerEvents = "none";
             document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, str.length);
-            const ok = document.execCommand("copy"); document.body.removeChild(ta);
-            return Boolean(ok);
+            const ok = document.execCommand("copy"); document.body.removeChild(ta); return Boolean(ok);
           } catch (err) { return false; }
         };
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
           navigator.clipboard.writeText(str).then(() => onSuccess(str), () => execCommandFallback() ? onSuccess(str) : onManualFallback(str));
-        } else {
-          if (execCommandFallback()) onSuccess(str); else onManualFallback(str);
-        }
+        } else { if (execCommandFallback()) onSuccess(str); else onManualFallback(str); }
       }
 
       async function syncWakeLock() {
         if (!("wakeLock" in navigator)) return;
         try {
           if (state.trackStatus === "recording" && document.visibilityState === "visible") {
-            if (!wakeLockSentinel) {
-              wakeLockSentinel = await navigator.wakeLock.request("screen");
-              wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
-            }
-          } else if (wakeLockSentinel) {
-            await wakeLockSentinel.release();
-            wakeLockSentinel = null;
-          }
+            if (!wakeLockSentinel) { wakeLockSentinel = await navigator.wakeLock.request("screen"); wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; }); }
+          } else if (wakeLockSentinel) { await wakeLockSentinel.release(); wakeLockSentinel = null; }
         } catch (err) {}
       }
 
@@ -2158,17 +1425,12 @@
             if (typeof p.trackDistanceKm === "number") state.trackDistanceKm = p.trackDistanceKm;
             if (typeof p.trackDurationMs === "number") state.trackDurationMs = p.trackDurationMs;
             if (typeof p.trackMaxSpeedMps === "number") state.trackMaxSpeedMps = p.trackMaxSpeedMps;
-            if (["idle", "paused", "recording"].includes(p.trackStatus)) {
-              state.trackStatus = p.trackStatus === "recording" && state.activeTrack.length > 0 ? "paused" : p.trackStatus;
-            }
+            if (["idle", "paused", "recording"].includes(p.trackStatus)) state.trackStatus = p.trackStatus === "recording" && state.activeTrack.length > 0 ? "paused" : p.trackStatus;
             if (Array.isArray(p.waypoints)) state.waypoints = p.waypoints;
             if (p.gotoWaypointId) state.gotoWaypointId = p.gotoWaypointId;
           }
           const rawHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
-          if (rawHist) {
-            const h = JSON.parse(rawHist);
-            if (Array.isArray(h)) state.history = h;
-          }
+          if (rawHist) { const h = JSON.parse(rawHist); if (Array.isArray(h)) state.history = h; }
         } catch (err) {}
       }
 
@@ -2192,21 +1454,17 @@
             const tile = document.createElement("canvas"), size = this.getTileSize();
             tile.width = size.x; tile.height = size.y;
             const ctx = tile.getContext("2d"), isNight = state.theme === "night";
-            ctx.fillStyle = isNight ? "#090d11" : "#e7f0f4";
-            ctx.fillRect(0, 0, size.x, size.y);
-            ctx.strokeStyle = isNight ? "rgba(255, 176, 0, 0.14)" : "rgba(15, 76, 117, 0.16)";
-            ctx.lineWidth = 1;
+            ctx.fillStyle = isNight ? "#090d11" : "#e7f0f4"; ctx.fillRect(0, 0, size.x, size.y);
+            ctx.strokeStyle = isNight ? "rgba(255, 176, 0, 0.14)" : "rgba(15, 76, 117, 0.16)"; ctx.lineWidth = 1;
             for (let i = 1; i < 4; i++) {
               const p = (size.x / 4) * i;
               ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, size.y); ctx.stroke();
               ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(size.x, p); ctx.stroke();
             }
-            ctx.strokeStyle = isNight ? "rgba(255, 130, 0, 0.38)" : "rgba(12, 25, 36, 0.35)";
-            ctx.lineWidth = 1.5; ctx.strokeRect(0, 0, size.x, size.y);
+            ctx.strokeStyle = isNight ? "rgba(255, 130, 0, 0.38)" : "rgba(12, 25, 36, 0.35)"; ctx.lineWidth = 1.5; ctx.strokeRect(0, 0, size.x, size.y);
             const n = Math.pow(2, coords.z), lon = (coords.x / n) * 360 - 180;
             const lat = Math.atan(Math.sinh(Math.PI * (1 - (2 * coords.y) / n))) * (180 / Math.PI);
-            ctx.fillStyle = isNight ? "rgba(255, 176, 0, 0.72)" : "rgba(12, 25, 36, 0.65)";
-            ctx.font = "bold 10px monospace";
+            ctx.fillStyle = isNight ? "rgba(255, 176, 0, 0.72)" : "rgba(12, 25, 36, 0.65)"; ctx.font = "bold 10px monospace";
             ctx.fillText(`${lat.toFixed(3)}°, ${lon.toFixed(3)}°`, 6, 14);
             return tile;
           }
@@ -2215,9 +1473,7 @@
         tileLayers.offline = offlineGridLayer;
 
         [tileLayers.osm, tileLayers.satellite].forEach((tl) => {
-          tl.on("tileerror", () => {
-            if (!tileWarnShown) { tileWarnShown = true; showToast("Sin acceso a mapas online. Cambia a 'Carta Offline' en CAPAS."); }
-          });
+          tl.on("tileerror", () => { if (!tileWarnShown) { tileWarnShown = true; showToast("Sin acceso a mapas online. Cambia a 'Carta Offline' en CAPAS."); } });
         });
 
         setBaseLayer(state.baseLayer, false);
@@ -2268,7 +1524,6 @@
         });
         window.addEventListener("resize", drawFallbackCanvas);
         drawFallbackCanvas();
-        showToast("Modo Plotter Offline activado.");
       }
 
       function screenToLatLonFallback(px, py) {
@@ -2284,13 +1539,10 @@
       function drawFallbackCanvas() {
         if (!fallbackCanvas) return;
         const rect = fallbackCanvas.parentElement.getBoundingClientRect();
-        fallbackCanvas.width = Math.max(300, Math.floor(rect.width));
-        fallbackCanvas.height = Math.max(200, Math.floor(rect.height));
+        fallbackCanvas.width = Math.max(300, Math.floor(rect.width)); fallbackCanvas.height = Math.max(200, Math.floor(rect.height));
         const ctx = fallbackCanvas.getContext("2d"), isNight = state.theme === "night";
-        ctx.fillStyle = isNight ? "#090d11" : "#e7f0f4";
-        ctx.fillRect(0, 0, fallbackCanvas.width, fallbackCanvas.height);
-        ctx.strokeStyle = isNight ? "rgba(255, 176, 0, 0.16)" : "rgba(12, 25, 36, 0.14)";
-        ctx.lineWidth = 1;
+        ctx.fillStyle = isNight ? "#090d11" : "#e7f0f4"; ctx.fillRect(0, 0, fallbackCanvas.width, fallbackCanvas.height);
+        ctx.strokeStyle = isNight ? "rgba(255, 176, 0, 0.16)" : "rgba(12, 25, 36, 0.14)"; ctx.lineWidth = 1;
         for (let x = 0; x < fallbackCanvas.width; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, fallbackCanvas.height); ctx.stroke(); }
         for (let y = 0; y < fallbackCanvas.height; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(fallbackCanvas.width, y); ctx.stroke(); }
         if (state.activeTrack.length > 1) {
@@ -2350,33 +1602,47 @@
         if (activeTrackPolyline) activeTrackPolyline.setLatLngs(state.activeTrack.map((p) => [p.lat, p.lon]));
       }
 
+      // Popup compacto y horizontal en pantallas de celular
       function renderWaypointsOnMap() {
         if (fallbackCanvas) { drawFallbackCanvas(); return; }
         if (!waypointMarkersLayer) return;
         waypointMarkersLayer.clearLayers();
-        const maxPopupW = Math.max(150, Math.min(240, (window.innerWidth || 360) - 64));
+        const popupW = Math.max(195, Math.min(290, (window.innerWidth || 360) - 44));
         state.waypoints.forEach((wpt) => {
-          const cat = getCategoryById(wpt.category);
+          const cat = getCategoryById(wpt.category), color = wpt.color || cat.color;
           const marker = L.marker([wpt.lat, wpt.lon], { icon: createWaypointDivIcon(wpt) });
-          const metaParts = [];
-          if (wpt.perfil) metaParts.push(`Perfil: <b>${escapeHtml(wpt.perfil)}</b>`);
-          if (wpt.depth !== null && wpt.depth !== "" && !Number.isNaN(Number(wpt.depth))) metaParts.push(`Prof/Cota: <b>${wpt.depth} m</b>`);
-          if (wpt.temp) metaParts.push(`Obs: <b>${escapeHtml(wpt.temp)}</b>`);
-          const noteText = wpt.comentarios ?? wpt.notes ?? "";
-          const distStr = state.currentPos ? (() => {
+          const etiqStr = wpt.etiqueta_texto || (Array.isArray(wpt.etiquetas) ? wpt.etiquetas.join(" · ") : "");
+          const noteText = (wpt.comentarios ?? wpt.notes ?? "").trim();
+
+          const rows = [];
+          if (wpt.perfil) rows.push(`<div><b>Perfil:</b> ${escapeHtml(wpt.perfil)}</div>`);
+          if (etiqStr) rows.push(`<div><b>Etiq:</b> ${escapeHtml(etiqStr)}</div>`);
+          if (wpt.depth !== null && wpt.depth !== "" && !Number.isNaN(Number(wpt.depth))) rows.push(`<div><b>Prof/Cota:</b> ${escapeHtml(wpt.depth)} m</div>`);
+          if (wpt.temp) rows.push(`<div><b>Obs:</b> ${escapeHtml(wpt.temp)}</div>`);
+          if (noteText) rows.push(`<div style="opacity:0.9;">${escapeHtml(noteText)}</div>`);
+
+          if (state.currentPos) {
             const dKm = calcDistanceKm(state.currentPos.lat, state.currentPos.lon, wpt.lat, wpt.lon);
             const brg = calcBearingDeg(state.currentPos.lat, state.currentPos.lon, wpt.lat, wpt.lon);
-            return `<br/>Dist: <b>${formatDistanceShort(dKm)}</b> · Rumbo: <b>${Math.round(brg)}° ${getCompassCardinal(brg)}</b>`;
-          })() : "";
-          marker.bindPopup(`<div style="font-family:system-ui,sans-serif; width:100%; max-width:${maxPopupW}px; box-sizing:border-box;">
-            <div style="font-weight:900; font-size:12.5px;">${escapeHtml(wpt.name)}</div>
-            <div style="font-size:10.5px; font-weight:700; color:${wpt.color || cat.color}; margin-bottom:3px;">${escapeHtml(cat.prefix)} · ${escapeHtml(cat.label)}</div>
-            <div style="font-family:monospace; font-size:10px; background:rgba(128,128,128,0.14); padding:3px 5px; border-radius:4px; overflow-wrap:anywhere;">${escapeHtml(formatCoords(wpt.lat, wpt.lon))}</div>
-            <div style="font-size:10.5px; margin-top:4px; line-height:1.3;">${metaParts.join(" · ")}${noteText ? `<div style="margin-top:3px; opacity:0.85;">${escapeHtml(noteText)}</div>` : ""}${distStr}</div>
-            <div style="display:flex; gap:4px; margin-top:6px;">
-              <button type="button" onclick="window.__bionavGoto('${wpt.id}')" style="flex:1; padding:4px 5px; border:1.5px solid #07121a; background:#ea580c; color:#fff; font-weight:800; border-radius:4px; cursor:pointer; font-size:10.5px;">IR</button>
-              <button type="button" onclick="window.__bionavEdit('${wpt.id}')" style="flex:1; padding:4px 5px; border:1.5px solid #07121a; background:#f3f7f6; color:#07121a; font-weight:800; border-radius:4px; cursor:pointer; font-size:10.5px;">EDITAR</button>
-            </div></div>`, { maxWidth: maxPopupW + 24 });
+            rows.push(`<div style="font-family:monospace; font-size:10px;"><b>${formatDistanceShort(dKm)}</b> · ${Math.round(brg)}° ${getCompassCardinal(brg)}</div>`);
+          }
+
+          marker.bindPopup(`
+            <div style="font-family:system-ui,sans-serif; width:100%; max-width:${popupW}px; font-size:11px; line-height:1.25;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding-right:16px;">
+                <strong style="font-size:12.5px;">${escapeHtml(wpt.name)}</strong>
+                <span style="background:${color}; color:#fff; padding:1px 5px; border-radius:4px; font-family:monospace; font-size:9.5px; font-weight:800; white-space:nowrap;">${escapeHtml(cat.prefix)}</span>
+              </div>
+              <div style="font-size:10px; font-weight:700; color:${color}; margin:2px 0 4px;">${escapeHtml(cat.label)}</div>
+              <div style="font-family:monospace; font-size:10px; background:rgba(128,128,128,0.14); padding:3px 6px; border-radius:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(formatCoords(wpt.lat, wpt.lon))}</div>
+              ${rows.length ? `<div style="margin-top:5px; display:flex; flex-direction:column; gap:2px;">${rows.join("")}</div>` : ""}
+              <div style="display:flex; gap:5px; margin-top:6px;">
+                <button type="button" onclick="window.__bionavGoto('${wpt.id}')" style="flex:1; padding:4px 6px; border:1.5px solid #07121a; background:#ea580c; color:#fff; font-weight:800; border-radius:4px; cursor:pointer; font-size:10.5px;">IR</button>
+                <button type="button" onclick="window.__bionavEdit('${wpt.id}')" style="flex:1; padding:4px 6px; border:1.5px solid #07121a; background:#f3f7f6; color:#07121a; font-weight:800; border-radius:4px; cursor:pointer; font-size:10.5px;">EDITAR</button>
+              </div>
+            </div>
+          `, { maxWidth: popupW + 18, autoPanPadding: [16, 16] });
+
           marker.addTo(waypointMarkersLayer);
         });
       }
@@ -2395,22 +1661,16 @@
       }
 
       function startRealGPS() {
-        stopSimulation(false);
-        state.httpsWarningDismissed = false;
-        updateModeSwitchUI();
+        stopSimulation(false); state.httpsWarningDismissed = false; updateModeSwitchUI();
         if (!("geolocation" in navigator)) { state.gpsMode = "error"; updateTopTelemetryUI(); showHttpsWarning("⚠ GPS no soportado. Usa SIM para probar la navegación."); return; }
         if (!window.isSecureContext) { state.gpsMode = "blocked"; updateTopTelemetryUI(); showHttpsWarning("⚠ GPS bloqueado (requiere HTTPS). Usa SIM para probar la navegación."); return; }
         state.gpsMode = "searching"; updateTopTelemetryUI();
         if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
         watchId = navigator.geolocation.watchPosition(
           (pos) => {
-            if (state.simActive) return;
-            hideHttpsWarning();
-            const c = pos.coords;
-            state.gpsMode = "real";
+            if (state.simActive) return; hideHttpsWarning(); const c = pos.coords; state.gpsMode = "real";
             handleIncomingFix({
-              lat: c.latitude, lon: c.longitude,
-              alt: typeof c.altitude === "number" ? c.altitude : null,
+              lat: c.latitude, lon: c.longitude, alt: typeof c.altitude === "number" ? c.altitude : null,
               accuracy: typeof c.accuracy === "number" ? c.accuracy : null,
               speed: typeof c.speed === "number" && c.speed >= 0 ? c.speed : null,
               heading: typeof c.heading === "number" && !Number.isNaN(c.heading) ? c.heading : null,
@@ -2421,12 +1681,8 @@
             if (state.simActive) return;
             const m = String(err.message || "").toLowerCase();
             if (m.includes("secure") || m.includes("https") || !window.isSecureContext || err.code === 1) {
-              state.gpsMode = "blocked";
-              showHttpsWarning("⚠ GPS bloqueado (requiere HTTPS o permiso). Usa SIM para probar la navegación.");
-            } else {
-              state.gpsMode = "error";
-              showToast("Sin señal GPS disponible. Puedes cambiar a SIM.");
-            }
+              state.gpsMode = "blocked"; showHttpsWarning("⚠ GPS bloqueado (requiere HTTPS o permiso). Usa SIM para probar la navegación.");
+            } else { state.gpsMode = "error"; showToast("Sin señal GPS disponible. Puedes cambiar a SIM."); }
             updateTopTelemetryUI();
           },
           { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
@@ -2436,20 +1692,16 @@
       function startSimulation() {
         if (watchId !== null && "geolocation" in navigator) { navigator.geolocation.clearWatch(watchId); watchId = null; }
         state.simActive = true; state.gpsMode = "sim"; simSegIdx = 0; simSegProgress = 0;
-        hideHttpsWarning(); updateModeSwitchUI();
-        document.getElementById("simBar").classList.add("visible");
-        state.followMe = true; updateCenterButtonUI();
-        emitSimTick();
+        hideHttpsWarning(); updateModeSwitchUI(); document.getElementById("simBar").classList.add("visible");
+        state.followMe = true; updateCenterButtonUI(); emitSimTick();
         if (simTimerId) clearInterval(simTimerId);
         simTimerId = setInterval(emitSimTick, 1000);
         showToast("Modo Simulación activo (Bahía de Ilo y Punta Coles).");
       }
 
       function stopSimulation(restartReal = true) {
-        state.simActive = false;
-        if (simTimerId) { clearInterval(simTimerId); simTimerId = null; }
-        updateModeSwitchUI();
-        document.getElementById("simBar").classList.remove("visible");
+        state.simActive = false; if (simTimerId) { clearInterval(simTimerId); simTimerId = null; }
+        updateModeSwitchUI(); document.getElementById("simBar").classList.remove("visible");
         if (restartReal) startRealGPS();
       }
 
@@ -2464,10 +1716,8 @@
         const lon = p1.lon + (p2.lon - p1.lon) * simSegProgress + (Math.random() - 0.5) * 0.000028;
         handleIncomingFix({
           lat, lon, alt: p1.alt + (p2.alt - p1.alt) * simSegProgress,
-          accuracy: 2.8 + Math.random() * 2.2,
-          speed: p1.speed + (p2.speed - p1.speed) * simSegProgress,
-          heading: calcBearingDeg(p1.lat, p1.lon, p2.lat, p2.lon),
-          timestamp: Date.now()
+          accuracy: 2.8 + Math.random() * 2.2, speed: p1.speed + (p2.speed - p1.speed) * simSegProgress,
+          heading: calcBearingDeg(p1.lat, p1.lon, p2.lat, p2.lon), timestamp: Date.now()
         });
       }
 
@@ -2481,19 +1731,12 @@
         if (fix.heading === null && state.currentPos && state.currentPos.heading !== null) fix.heading = state.currentPos.heading;
         state.prevPos = state.currentPos; state.currentPos = fix;
         if (state.trackStatus === "recording") recordTrackVertex(fix);
-        updatePositionOnMap(fix);
-        updateTopTelemetryUI();
-        updateGotoNavigationUI();
-        if (document.getElementById("gpsDrawer").classList.contains("open") && document.getElementById("pane-waypoints").classList.contains("active")) {
-          renderWaypointsList();
-        }
+        updatePositionOnMap(fix); updateTopTelemetryUI(); updateGotoNavigationUI();
+        if (document.getElementById("gpsDrawer").classList.contains("open") && document.getElementById("pane-waypoints").classList.contains("active")) renderWaypointsList();
       }
 
       function updatePositionOnMap(fix) {
-        if (fallbackCanvas) {
-          if (state.followMe) { fallbackView.lat = fix.lat; fallbackView.lon = fix.lon; }
-          drawFallbackCanvas(); return;
-        }
+        if (fallbackCanvas) { if (state.followMe) { fallbackView.lat = fix.lat; fallbackView.lon = fix.lon; } drawFallbackCanvas(); return; }
         if (!mapEngine || !userMarker) return;
         const latlng = [fix.lat, fix.lon];
         if (!mapEngine.hasLayer(userMarker)) userMarker.addTo(mapEngine);
@@ -2506,12 +1749,10 @@
         const now = Date.now();
         if (state.lastTrackTickMs) state.trackDurationMs += (now - state.lastTrackTickMs);
         state.lastTrackTickMs = now;
-        const pts = state.activeTrack;
-        let shouldPush = false, segKm = 0;
+        const pts = state.activeTrack; let shouldPush = false, segKm = 0;
         if (pts.length === 0) shouldPush = true;
         else {
-          const last = pts[pts.length - 1];
-          segKm = calcDistanceKm(last.lat, last.lon, fix.lat, fix.lon);
+          const last = pts[pts.length - 1]; segKm = calcDistanceKm(last.lat, last.lon, fix.lat, fix.lon);
           if (segKm * 1000 >= 2.0 || (now - new Date(last.timestamp).getTime()) >= 10000) shouldPush = true;
         }
         const spd = fix.speed || 0;
@@ -2542,12 +1783,8 @@
         if (state.trackStatus === "idle" && state.activeTrack.length === 0) { showToast("No hay recorrido activo para guardar."); return; }
         if (state.trackStatus === "recording" && state.lastTrackTickMs) state.trackDurationMs += (Date.now() - state.lastTrackTickMs);
         state.lastTrackTickMs = null;
-        if (state.activeTrack.length < 2) {
-          if (confirm("El track tiene menos de 2 vértices. ¿Deseas descartarlo?")) clearActiveTrack(false);
-          return;
-        }
-        const defaultName = `Salida ${formatLocalHM()}`;
-        const sessionName = prompt("Nombre para guardar esta salida / track en el historial:", defaultName);
+        if (state.activeTrack.length < 2) { if (confirm("El track tiene menos de 2 vértices. ¿Deseas descartarlo?")) clearActiveTrack(false); return; }
+        const defaultName = `Salida ${formatLocalHM()}`, sessionName = prompt("Nombre para guardar esta salida / track en el historial:", defaultName);
         if (sessionName === null) return;
         const avgMps = state.trackDurationMs > 0 ? (state.trackDistanceKm * 1000) / (state.trackDurationMs / 1000) : 0;
         const session = {
@@ -2570,56 +1807,35 @@
         const latVal = parseFloat(String(document.getElementById("wptLatInput").value || "").replace(",", "."));
         const lonVal = parseFloat(String(document.getElementById("wptLonInput").value || "").replace(",", "."));
         const previewEl = document.getElementById("wptModalCoords");
-        if (!Number.isNaN(latVal) && !Number.isNaN(lonVal) && latVal >= -90 && latVal <= 90 && lonVal >= -180 && lonVal <= 180) {
-          previewEl.textContent = formatCoords(latVal, lonVal);
-        } else {
-          previewEl.textContent = "Coordenadas fuera de rango (WGS84)";
-        }
+        if (!Number.isNaN(latVal) && !Number.isNaN(lonVal) && latVal >= -90 && latVal <= 90 && lonVal >= -180 && lonVal <= 180) previewEl.textContent = formatCoords(latVal, lonVal);
+        else previewEl.textContent = "Coordenadas fuera de rango (WGS84)";
       }
 
       function openWaypointModal(editId = null, manualCoords = null) {
-        const form = document.getElementById("wptForm");
-        form.reset(); document.getElementById("wptEditId").value = editId || "";
-        selectedProfileChips.clear();
-        const nameInput = document.getElementById("wptNameInput");
+        const form = document.getElementById("wptForm"); form.reset(); document.getElementById("wptEditId").value = editId || "";
+        selectedProfileChips.clear(); const nameInput = document.getElementById("wptNameInput");
 
         if (editId) {
-          const wpt = state.waypoints.find((w) => w.id === editId);
-          if (!wpt) return;
+          const wpt = state.waypoints.find((w) => w.id === editId); if (!wpt) return;
           nameInput.dataset.userEdited = "true";
           document.getElementById("wptModalTitle").textContent = `EDITAR ${wpt.name}`;
           document.getElementById("wptSourceTag").textContent = "GUARDADO · WGS84";
           pendingWptCoords = { lat: wpt.lat, lon: wpt.lon, alt: wpt.alt, accuracy: wpt.accuracy };
-          nameInput.value = wpt.name;
-          document.getElementById("wptDepthInput").value = wpt.depth ?? "";
-          document.getElementById("wptTempInput").value = wpt.temp || "";
-          document.getElementById("wptNotesInput").value = wpt.comentarios ?? wpt.notes ?? "";
-          const catObj = getCategoryById(wpt.category);
-          selectedSwatchColor = wpt.color || catObj.color;
-          const savedProfile = wpt.perfil_id || catObj.profile || activeProfileKey;
-          const catalog = getProfileCatalog();
-          const validProfile = catalog[savedProfile] ? savedProfile : activeProfileKey;
-          const validChips = new Set(getProfileChips(validProfile));
-          const storedChips = Array.isArray(wpt.etiquetas)
-            ? wpt.etiquetas
-            : (wpt.etiqueta_texto ? String(wpt.etiqueta_texto).split(" + ").map((s) => s.trim()).filter(Boolean) : []);
-          storedChips.forEach((et) => {
-            if (validChips.has(et)) selectedProfileChips.add(et);
-          });
-          syncProfileSelector(validProfile, { desiredCatId: wpt.category, updateColor: false, rebuildCats: true });
-          renderSwatches();
+          nameInput.value = wpt.name; document.getElementById("wptDepthInput").value = wpt.depth ?? "";
+          document.getElementById("wptTempInput").value = wpt.temp || ""; document.getElementById("wptNotesInput").value = wpt.comentarios ?? wpt.notes ?? "";
+          const catObj = getCategoryById(wpt.category); selectedSwatchColor = wpt.color || catObj.color;
+          const savedProfile = wpt.perfil_id || catObj.profile || activeProfileKey, catalog = getProfileCatalog();
+          const validProfile = catalog[savedProfile] ? savedProfile : activeProfileKey, validChips = new Set(getProfileChips(validProfile));
+          const storedChips = Array.isArray(wpt.etiquetas) ? wpt.etiquetas : (wpt.etiqueta_texto ? String(wpt.etiqueta_texto).split(" + ").map((s) => s.trim()).filter(Boolean) : []);
+          storedChips.forEach((et) => { if (validChips.has(et)) selectedProfileChips.add(et); });
+          syncProfileSelector(validProfile, { desiredCatId: wpt.category, updateColor: false, rebuildCats: true }); renderSwatches();
         } else {
           document.getElementById("wptModalTitle").textContent = "MARCAR WAYPOINT";
-          if (manualCoords) {
-            pendingWptCoords = { lat: manualCoords.lat, lon: manualCoords.lon, alt: null, accuracy: null };
-            document.getElementById("wptSourceTag").textContent = manualCoords.source || "MAPA";
-          } else if (state.currentPos) {
-            pendingWptCoords = { ...state.currentPos };
-            document.getElementById("wptSourceTag").textContent = state.simActive ? "SIM" : "GPS REAL";
-          } else {
+          if (manualCoords) { pendingWptCoords = { lat: manualCoords.lat, lon: manualCoords.lon, alt: null, accuracy: null }; document.getElementById("wptSourceTag").textContent = manualCoords.source || "MAPA"; }
+          else if (state.currentPos) { pendingWptCoords = { ...state.currentPos }; document.getElementById("wptSourceTag").textContent = state.simActive ? "SIM" : "GPS REAL"; }
+          else {
             const c = isLeafletAvailable && mapEngine ? mapEngine.getCenter() : { lat: fallbackView.lat, lng: fallbackView.lon };
-            pendingWptCoords = { lat: c.lat, lon: c.lng, alt: null, accuracy: null };
-            document.getElementById("wptSourceTag").textContent = "CENTRO MAPA";
+            pendingWptCoords = { lat: c.lat, lon: c.lng, alt: null, accuracy: null }; document.getElementById("wptSourceTag").textContent = "CENTRO MAPA";
           }
           nameInput.dataset.userEdited = "false";
           const preferredProfile = (typeof obtenerPerfilGuardado === "function" && obtenerPerfilGuardado()) || activeProfileKey;
@@ -2629,77 +1845,45 @@
 
         document.getElementById("wptLatInput").value = Number(pendingWptCoords.lat).toFixed(6);
         document.getElementById("wptLonInput").value = Number(pendingWptCoords.lon).toFixed(6);
-        syncModalCoordPreview();
-        openModal("modalWaypoint");
-        setTimeout(() => nameInput.focus(), 100);
+        syncModalCoordPreview(); openModal("modalWaypoint"); setTimeout(() => nameInput.focus(), 100);
       }
 
       function renderSwatches() {
-        const wrap = document.getElementById("wptColorSwatches");
-        wrap.innerHTML = "";
+        const wrap = document.getElementById("wptColorSwatches"); wrap.innerHTML = "";
         SWATCH_COLORS.forEach((col) => {
-          const btn = document.createElement("button");
-          btn.type = "button"; btn.className = "swatch-btn" + (selectedSwatchColor === col ? " selected" : "");
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "swatch-btn" + (selectedSwatchColor === col ? " selected" : "");
           btn.style.background = col; btn.textContent = selectedSwatchColor === col ? "✓" : "";
-          btn.addEventListener("click", () => { selectedSwatchColor = col; renderSwatches(); });
-          wrap.appendChild(btn);
+          btn.addEventListener("click", () => { selectedSwatchColor = col; renderSwatches(); }); wrap.appendChild(btn);
         });
       }
 
       function saveWaypointFromModal(e) {
-        e.preventDefault();
-        if (!pendingWptCoords) return;
+        e.preventDefault(); if (!pendingWptCoords) return;
         const parsedLat = parseFloat(String(document.getElementById("wptLatInput").value || "").replace(",", "."));
         const parsedLon = parseFloat(String(document.getElementById("wptLonInput").value || "").replace(",", "."));
         if (Number.isNaN(parsedLat) || Number.isNaN(parsedLon) || parsedLat < -90 || parsedLat > 90 || parsedLon < -180 || parsedLon > 180) {
-          showToast("Coordenadas inválidas. Usa grados decimales WGS84 (Lat -90..90, Lon -180..180).");
-          return;
+          showToast("Coordenadas inválidas. Usa grados decimales WGS84 (Lat -90..90, Lon -180..180)."); return;
         }
-
-        const editId = document.getElementById("wptEditId").value;
-        const name = document.getElementById("wptNameInput").value.trim().toUpperCase() || "WPT-01";
-        const category = document.getElementById("wptCatSelect").value;
-        const depthVal = document.getElementById("wptDepthInput").value.trim();
-        const temp = document.getElementById("wptTempInput").value.trim();
-        const notes = document.getElementById("wptNotesInput").value.trim();
-        const etiquetasArr = Array.from(selectedProfileChips);
-        const perfilLabel = getProfileLabel(activeProfileKey);
+        const editId = document.getElementById("wptEditId").value, name = document.getElementById("wptNameInput").value.trim().toUpperCase() || "WPT-01";
+        const category = document.getElementById("wptCatSelect").value, depthVal = document.getElementById("wptDepthInput").value.trim();
+        const temp = document.getElementById("wptTempInput").value.trim(), notes = document.getElementById("wptNotesInput").value.trim();
+        const etiquetasArr = Array.from(selectedProfileChips), perfilLabel = getProfileLabel(activeProfileKey);
 
         if (editId) {
           const idx = state.waypoints.findIndex((w) => w.id === editId);
           if (idx !== -1) {
             state.waypoints[idx] = {
-              ...state.waypoints[idx],
-              name,
-              category,
-              color: selectedSwatchColor,
-              lat: parsedLat,
-              lon: parsedLon,
-              depth: depthVal === "" ? null : Number(depthVal),
-              temp,
-              notes,
-              comentarios: notes,
-              perfil_id: activeProfileKey,
-              perfil: perfilLabel,
-              etiquetas: etiquetasArr,
-              etiqueta_texto: etiquetasArr.join(" + ")
+              ...state.waypoints[idx], name, category, color: selectedSwatchColor, lat: parsedLat, lon: parsedLon,
+              depth: depthVal === "" ? null : Number(depthVal), temp, notes, comentarios: notes,
+              perfil_id: activeProfileKey, perfil: perfilLabel, etiquetas: etiquetasArr, etiqueta_texto: etiquetasArr.join(" + ")
             };
           }
           showToast(`Waypoint "${name}" actualizado (WGS84).`);
         } else {
           const nuevoBase = {
-            id: `wpt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            name,
-            category,
-            color: selectedSwatchColor,
-            lat: parsedLat,
-            lon: parsedLon,
-            alt: pendingWptCoords.alt ?? null,
-            accuracy: pendingWptCoords.accuracy ?? null,
-            depth: depthVal === "" ? null : Number(depthVal),
-            temp,
-            notes,
-            timestamp: toLocalISOString()
+            id: `wpt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, name, category, color: selectedSwatchColor,
+            lat: parsedLat, lon: parsedLon, alt: pendingWptCoords.alt ?? null, accuracy: pendingWptCoords.accuracy ?? null,
+            depth: depthVal === "" ? null : Number(depthVal), temp, notes, timestamp: toLocalISOString()
           };
           const puntoFinal = typeof enriquecerPuntoConMuestreo === "function"
             ? enriquecerPuntoConMuestreo(nuevoBase, { perfilKey: activeProfileKey, etiquetas: etiquetasArr, comentarios: notes })
@@ -2715,13 +1899,11 @@
         if (!wpt || !confirm(`¿Eliminar waypoint "${wpt.name}"?`)) return;
         state.waypoints = state.waypoints.filter((w) => w.id !== id);
         if (state.gotoWaypointId === id) state.gotoWaypointId = null;
-        saveState(); renderWaypointsOnMap(); renderWaypointsList(); updateGotoNavigationUI(); drawDepthProfile();
-        showToast("Waypoint eliminado.");
+        saveState(); renderWaypointsOnMap(); renderWaypointsList(); updateGotoNavigationUI(); drawDepthProfile(); showToast("Waypoint eliminado.");
       }
 
       function centerOnWaypoint(id) {
-        const wpt = state.waypoints.find((w) => w.id === id);
-        if (!wpt) return;
+        const wpt = state.waypoints.find((w) => w.id === id); if (!wpt) return;
         state.followMe = false; updateCenterButtonUI();
         if (isLeafletAvailable && mapEngine) mapEngine.setView([wpt.lat, wpt.lon], Math.max(mapEngine.getZoom(), 16), { animate: true });
         else if (fallbackCanvas) { fallbackView.lat = wpt.lat; fallbackView.lon = wpt.lon; drawFallbackCanvas(); }
@@ -2729,8 +1911,7 @@
       }
 
       function startGotoWaypoint(id) {
-        const wpt = state.waypoints.find((w) => w.id === id);
-        if (!wpt) return;
+        const wpt = state.waypoints.find((w) => w.id === id); if (!wpt) return;
         state.gotoWaypointId = id; saveState(); updateGotoNavigationUI(); closeDrawer();
         if (isLeafletAvailable && mapEngine) mapEngine.closePopup();
         showToast(`Navegando hacia ${wpt.name}`);
@@ -2781,17 +1962,12 @@
         for (let i = 0; i < clean.length; i++) {
           const ch = clean[i], next = clean[i + 1];
           if (inQuotes) {
-            if (ch === '"' && next === '"') { cell += '"'; i++; }
-            else if (ch === '"') inQuotes = false;
-            else cell += ch;
+            if (ch === '"' && next === '"') { cell += '"'; i++; } else if (ch === '"') inQuotes = false; else cell += ch;
           } else {
-            if (ch === '"') inQuotes = true;
-            else if (ch === ",") { row.push(cell); cell = ""; }
+            if (ch === '"') inQuotes = true; else if (ch === ",") { row.push(cell); cell = ""; }
             else if (ch === "\n" || ch === "\r") {
               if (ch === "\r" && next === "\n") i++;
-              row.push(cell);
-              if (row.some((c) => c.trim() !== "")) lines.push(row);
-              row = []; cell = "";
+              row.push(cell); if (row.some((c) => c.trim() !== "")) lines.push(row); row = []; cell = "";
             } else cell += ch;
           }
         }
@@ -2804,15 +1980,21 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const text = String(reader.result || ""), ext = file.name.split(".").pop().toLowerCase();
+            const text = String(reader.result || ""), ext = (file.name.split(".").pop() || "").toLowerCase();
             let importedWpts = [], importedTracks = [];
             const isGpxContent = /<(?:\w+:)?gpx[\s>]/i.test(text);
 
             if (ext === "gpx" || (ext === "xml" && isGpxContent) || isGpxContent) {
               const sanitized = text.replace(/^\uFEFF/, "").replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;");
               const doc = new DOMParser().parseFromString(sanitized, "application/xml");
-              const parseNum = (v) => parseFloat(String(v ?? "").trim().replace(",", "."));
-              const byLocal = (root, tag) => Array.from(root.getElementsByTagName("*")).filter((el) => el.localName === tag);
+              const parserErr = doc.getElementsByTagName("parsererror")[0];
+              if (parserErr) { showToast("Archivo GPX con formato XML inválido."); return; }
+
+              const parseNum = (v) => {
+                if (v === null || v === undefined || String(v).trim() === "") return NaN;
+                return parseFloat(String(v).trim().replace(",", "."));
+              };
+              const byLocal = (root, tag) => Array.from(root.getElementsByTagName("*")).filter((el) => (el.localName || el.nodeName.split(":").pop()) === tag);
               const firstText = (root, tags) => {
                 for (const t of tags) {
                   const found = byLocal(root, t)[0];
@@ -2825,8 +2007,8 @@
                 const lat = parseNum(node.getAttribute("lat")), lon = parseNum(node.getAttribute("lon"));
                 if (Number.isNaN(lat) || Number.isNaN(lon)) return;
                 const name = firstText(node, ["name"]) || `IMP-${idx + 1}`;
-                const typeTxt = firstText(node, ["type", "cmt"]), desc = firstText(node, ["desc"]);
-                const eleVal = parseNum(firstText(node, ["ele"])), catId = mapCategoryFromText(`${typeTxt} ${name}`);
+                const typeTxt = firstText(node, ["type"]), cmtTxt = firstText(node, ["cmt"]), desc = firstText(node, ["desc"]);
+                const eleVal = parseNum(firstText(node, ["ele"])), catId = mapCategoryFromText(`${typeTxt} ${cmtTxt} ${name}`);
                 importedWpts.push({
                   id: `wpt_imp_${Date.now()}_${idx}`, name, category: catId, color: getCategoryById(catId).color,
                   lat, lon, alt: Number.isNaN(eleVal) ? null : eleVal, accuracy: null, depth: null, temp: "",
@@ -2910,11 +2092,14 @@
                 if (trkPts.length >= 2) importedTracks.push({ name: file.name.replace(/\.[^.]+$/, ""), pts: trkPts });
               }
             }
+
             if (importedWpts.length === 0 && importedTracks.length === 0) { showToast("No se encontraron puntos o tracks válidos."); return; }
+
             if (importedWpts.length > 0) {
               state.waypoints = [...importedWpts, ...state.waypoints];
               saveState(); renderWaypointsOnMap(); renderWaypointsList(); drawDepthProfile();
             }
+
             let lastImportedSession = null;
             importedTracks.forEach((trk, idx) => {
               let distKm = 0;
@@ -2926,14 +2111,20 @@
               };
               state.history.unshift(sess); lastImportedSession = sess;
             });
+
             if (importedTracks.length > 0) {
               saveHistory(); renderHistoryList();
               if (lastImportedSession) toggleHistoryOverlay(lastImportedSession);
-            } else if (importedWpts.length > 0 && isLeafletAvailable && mapEngine) {
+            } else if (importedWpts.length > 0) {
               state.followMe = false; updateCenterButtonUI();
-              mapEngine.fitBounds(L.latLngBounds(importedWpts.map((w) => [w.lat, w.lon])), { padding: [45, 45], maxZoom: 16 });
+              if (isLeafletAvailable && mapEngine) {
+                mapEngine.fitBounds(L.latLngBounds(importedWpts.map((w) => [w.lat, w.lon])), { padding: [45, 45], maxZoom: 17 });
+              } else if (fallbackCanvas) {
+                fallbackView.lat = importedWpts[0].lat; fallbackView.lon = importedWpts[0].lon; drawFallbackCanvas();
+              }
               closeDrawer();
             }
+
             showToast(`Importados: ${importedWpts.length} puntos y ${importedTracks.length} track(s).`);
           } catch (err) { showToast("Error al leer el archivo seleccionado."); }
         };
@@ -2952,60 +2143,33 @@
 
       function generateGPX(bundle) {
         const { pts, wpts, trackTitle } = bundle, nowIso = toLocalISOString();
-        let xml = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="BioNav GPS Marino (WGS84) — Aldrin Monroy Rospigliosi, Ilo - Perú" xmlns="http://www.topografix.com/GPX/1/1">
-`;
-        xml += `  <metadata>
-    <name>${xmlEsc(trackTitle)}</name>
-    <author><name>Aldrin Monroy Rospigliosi, Ilo - Perú (Datum WGS84)</name></author>
-    <time>${nowIso}</time>
-  </metadata>
-`;
+        let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="BioNav GPS Marino — ALMORO" xmlns="http://www.topografix.com/GPX/1/1">\n`;
+        xml += `  <metadata>\n    <name>${xmlEsc(trackTitle)}</name>\n    <author><name>ALMORO · WGS84</name></author>\n    <time>${nowIso}</time>\n  </metadata>\n`;
         wpts.forEach((w) => {
           const cat = getCategoryById(w.category), descParts = [];
           const etiqStr = w.etiqueta_texto || (Array.isArray(w.etiquetas) ? w.etiquetas.join(" + ") : "");
-          descParts.push("Datum: WGS84");
-          descParts.push(`Código/Prefijo: ${w.name} (${cat.prefix})`);
           if (w.perfil) descParts.push(`Perfil: ${w.perfil}`);
           if (etiqStr) descParts.push(`Etiquetas: ${etiqStr}`);
           if (w.depth !== null && w.depth !== undefined && w.depth !== "") descParts.push(`Prof/Cota: ${w.depth}m`);
           if (w.temp) descParts.push(`Obs: ${w.temp}`);
           const noteText = w.comentarios ?? w.notes ?? "";
           if (noteText) descParts.push(noteText);
-          xml += `  <wpt lat="${w.lat.toFixed(6)}" lon="${w.lon.toFixed(6)}">
-`;
-          if (typeof w.alt === "number") xml += `    <ele>${w.alt.toFixed(2)}</ele>
-`;
-          if (w.timestamp) xml += `    <time>${xmlEsc(w.timestamp)}</time>
-`;
-          xml += `    <name>${xmlEsc(w.name)}</name>
-    <cmt>${xmlEsc(`${cat.prefix} - ${cat.label} [WGS84]`)}</cmt>
-`;
-          if (descParts.length) xml += `    <desc>${xmlEsc(descParts.join(" | "))}</desc>
-`;
-          xml += `    <sym>${xmlEsc(cat.gpxSym)}</sym>
-    <type>${xmlEsc(w.perfil || cat.label)}</type>
-  </wpt>
-`;
+          xml += `  <wpt lat="${w.lat.toFixed(6)}" lon="${w.lon.toFixed(6)}">\n`;
+          if (typeof w.alt === "number") xml += `    <ele>${w.alt.toFixed(2)}</ele>\n`;
+          if (w.timestamp) xml += `    <time>${xmlEsc(w.timestamp)}</time>\n`;
+          xml += `    <name>${xmlEsc(w.name)}</name>\n    <cmt>${xmlEsc(cat.label)}</cmt>\n`;
+          if (descParts.length) xml += `    <desc>${xmlEsc(descParts.join(" · "))}</desc>\n`;
+          xml += `    <sym>${xmlEsc(cat.gpxSym)}</sym>\n    <type>${xmlEsc(cat.label)}</type>\n  </wpt>\n`;
         });
         if (pts.length > 0) {
-          xml += `  <trk>
-    <name>${xmlEsc(trackTitle)}</name>
-    <trkseg>
-`;
+          xml += `  <trk>\n    <name>${xmlEsc(trackTitle)}</name>\n    <trkseg>\n`;
           pts.forEach((p) => {
-            xml += `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">
-`;
-            if (typeof p.alt === "number") xml += `        <ele>${p.alt.toFixed(2)}</ele>
-`;
-            if (p.timestamp) xml += `        <time>${xmlEsc(p.timestamp)}</time>
-`;
-            xml += `      </trkpt>
-`;
+            xml += `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">\n`;
+            if (typeof p.alt === "number") xml += `        <ele>${p.alt.toFixed(2)}</ele>\n`;
+            if (p.timestamp) xml += `        <time>${xmlEsc(p.timestamp)}</time>\n`;
+            xml += `      </trkpt>\n`;
           });
-          xml += `    </trkseg>
-  </trk>
-`;
+          xml += `    </trkseg>\n  </trk>\n`;
         }
         return xml + `</gpx>`;
       }
@@ -3041,22 +2205,18 @@
             }
           });
         }
-        return JSON.stringify({ type: "FeatureCollection", name: trackTitle, datum: "WGS84 (EPSG:4326)", autor: "Aldrin Monroy Rospigliosi, Ilo - Perú", features }, null, 2);
+        return JSON.stringify({ type: "FeatureCollection", name: trackTitle, datum: "WGS84 (EPSG:4326)", autor: "ALMORO", features }, null, 2);
       }
 
-      function csvCell(val) {
-        const s = String(val ?? "");
-        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-      }
+      function csvCell(val) { const s = String(val ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
 
       function generateCSV(bundle) {
         const { pts, wpts, trackTitle } = bundle;
         const rows = ["id,tipo,datum,nombre,prefijo,categoria,perfil_id,perfil,etiquetas,lat,lon,alt_m,precision_m,timestamp_local,velocidad_mps,rumbo_deg,comentarios,notas"];
         wpts.forEach((w) => {
-          const cat = getCategoryById(w.category);
-          const etiqStr = w.etiqueta_texto || (Array.isArray(w.etiquetas) ? w.etiquetas.join(" + ") : "");
+          const cat = getCategoryById(w.category), etiqStr = w.etiqueta_texto || (Array.isArray(w.etiquetas) ? w.etiquetas.join(" + ") : "");
           const noteText = w.comentarios ?? w.notes ?? "";
-          const extra = [w.depth !== null && w.depth !== undefined && w.depth !== "" ? `Prof/Cota:${w.depth}m` : "", w.temp ? `Obs:${w.temp}` : "", noteText].filter(Boolean).join(" | ");
+          const extra = [w.depth !== null && w.depth !== undefined && w.depth !== "" ? `Prof/Cota:${w.depth}m` : "", w.temp ? `Obs:${w.temp}` : "", noteText].filter(Boolean).join(" · ");
           rows.push([w.id, "waypoint", "WGS84", w.name, cat.prefix, cat.label, w.perfil_id || cat.profile || "", w.perfil || "", etiqStr, w.lat.toFixed(6), w.lon.toFixed(6), typeof w.alt === "number" ? w.alt.toFixed(2) : "", typeof w.accuracy === "number" ? w.accuracy.toFixed(1) : "", w.timestamp || "", "", "", noteText, extra].map(csvCell).join(","));
         });
         pts.forEach((p, idx) => {
@@ -3068,8 +2228,7 @@
       function triggerFileDownload(filename, content, mimeType) {
         const blob = new Blob([content], { type: mimeType }), url = URL.createObjectURL(blob), a = document.createElement("a");
         a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Descargado: ${filename}`);
+        setTimeout(() => URL.revokeObjectURL(url), 1000); showToast(`Descargado: ${filename}`);
       }
 
       function exportSessionFormat(format, sessionObj = null) {
@@ -3083,17 +2242,8 @@
       }
 
       function getDepthProfileSeries() {
-        let series = [...state.waypoints].reverse()
-          .filter((pt) => pt.depth !== null && pt.depth !== "" && !Number.isNaN(Number(pt.depth)))
-          .map((pt, idx) => ({
-            orden: idx + 1,
-            codigo: pt.name,
-            lat: pt.lat,
-            lon: pt.lon,
-            valor_m: Number(pt.depth),
-            obs: pt.temp || ""
-          }));
-
+        let series = [...state.waypoints].reverse().filter((pt) => pt.depth !== null && pt.depth !== "" && !Number.isNaN(Number(pt.depth)))
+          .map((pt, idx) => ({ orden: idx + 1, codigo: pt.name, lat: pt.lat, lon: pt.lon, valor_m: Number(pt.depth), obs: pt.temp || "" }));
         if (series.length > 0) {
           let cumKm = 0;
           series = series.map((item, idx) => {
@@ -3102,119 +2252,71 @@
           });
           return { series, modeLabel: "Estaciones (Profundidad / Cota m)" };
         }
-
         const trkAlts = state.activeTrack.filter((p) => typeof p.alt === "number");
         if (trkAlts.length >= 2) {
           let cumKm = 0;
           series = trkAlts.map((p, idx) => {
             if (idx > 0) cumKm += calcDistanceKm(trkAlts[idx - 1].lat, trkAlts[idx - 1].lon, p.lat, p.lon);
-            return {
-              orden: idx + 1,
-              codigo: `#${idx + 1}`,
-              lat: p.lat,
-              lon: p.lon,
-              valor_m: Number(p.alt),
-              obs: "",
-              dist_acum_m: Number((cumKm * 1000).toFixed(1)),
-              fuente: "Track GPS (Altitud m)"
-            };
+            return { orden: idx + 1, codigo: `#${idx + 1}`, lat: p.lat, lon: p.lon, valor_m: Number(p.alt), obs: "", dist_acum_m: Number((cumKm * 1000).toFixed(1)), fuente: "Track GPS (Altitud m)" };
           });
           return { series, modeLabel: "Track GPS (Altitud m)" };
         }
-
         return { series: [], modeLabel: "" };
       }
 
       function saveDepthProfilePng() {
-        const canvas = document.getElementById("depthProfileCanvas");
-        const { series } = getDepthProfileSeries();
-        if (!canvas || series.length === 0) {
-          showToast("No hay datos de perfil para guardar en PNG.");
-          return;
-        }
+        const canvas = document.getElementById("depthProfileCanvas"), { series } = getDepthProfileSeries();
+        if (!canvas || series.length === 0) { showToast("No hay datos de perfil para guardar en PNG."); return; }
         drawDepthProfile();
         canvas.toBlob((blob) => {
           if (!blob) { showToast("No se pudo generar la imagen PNG."); return; }
-          const filename = `Perfil_Playa_Profundidad_${formatLocalDatePart()}.png`;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
+          const filename = `Perfil_Playa_Profundidad_${formatLocalDatePart()}.png`, url = URL.createObjectURL(blob), a = document.createElement("a");
           a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast(`Descargado: ${filename}`);
+          setTimeout(() => URL.revokeObjectURL(url), 1000); showToast(`Descargado: ${filename}`);
         }, "image/png");
       }
 
       function saveDepthProfileCsv() {
         const { series } = getDepthProfileSeries();
-        if (series.length === 0) {
-          showToast("No hay datos de perfil para guardar en CSV.");
-          return;
-        }
+        if (series.length === 0) { showToast("No hay datos de perfil para guardar en CSV."); return; }
         const rows = ["orden,codigo,fuente,dist_acum_m,valor_m,lat,lon,observacion"];
-        series.forEach((s) => {
-          rows.push([s.orden, s.codigo, s.fuente, s.dist_acum_m, s.valor_m.toFixed(2), s.lat.toFixed(6), s.lon.toFixed(6), s.obs].map(csvCell).join(","));
-        });
-        const filename = `Perfil_Playa_Profundidad_${formatLocalDatePart()}.csv`;
-        triggerFileDownload(filename, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
+        series.forEach((s) => rows.push([s.orden, s.codigo, s.fuente, s.dist_acum_m, s.valor_m.toFixed(2), s.lat.toFixed(6), s.lon.toFixed(6), s.obs].map(csvCell).join(",")));
+        triggerFileDownload(`Perfil_Playa_Profundidad_${formatLocalDatePart()}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
       }
 
       function drawDepthProfile() {
         const canvas = document.getElementById("depthProfileCanvas"), noteEl = document.getElementById("depthProfileNote");
         if (!canvas || !noteEl) return;
         const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height, isNight = state.theme === "night";
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = isNight ? "#0b0e11" : "#dce7e3";
-        ctx.fillRect(0, 0, w, h);
-
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = isNight ? "#0b0e11" : "#dce7e3"; ctx.fillRect(0, 0, w, h);
         const { series, modeLabel } = getDepthProfileSeries();
-
         if (series.length === 0) {
           noteEl.textContent = "Marca puntos con profundidad/cota (o carga + ESTACIONES en SIM) para ver el perfil.";
-          ctx.fillStyle = isNight ? "#b06200" : "#516877";
-          ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText("Sin datos de profundidad / cota", w / 2, h / 2 + 4);
-          return;
+          ctx.fillStyle = isNight ? "#b06200" : "#516877"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("Sin datos de profundidad / cota", w / 2, h / 2 + 4); return;
         }
-
         noteEl.textContent = `${modeLabel} · ${series.length} registro(s)`;
         const padL = 36, padR = 12, padT = 14, padB = 22, plotW = w - padL - padR, plotH = h - padT - padB;
         const vals = series.map((s) => s.valor_m), minVal = Math.min(0, ...vals), maxVal = Math.max(0, ...vals), span = Math.max(1, maxVal - minVal);
         const yOf = (v) => padT + ((maxVal - v) / span) * plotH, yZero = yOf(0);
-
-        ctx.strokeStyle = isNight ? "rgba(255, 176, 0, 0.45)" : "rgba(2, 132, 199, 0.65)";
-        ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(w - padR, yZero); ctx.stroke();
-        ctx.setLineDash([]);
-
+        ctx.strokeStyle = isNight ? "rgba(255, 176, 0, 0.45)" : "rgba(2, 132, 199, 0.65)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(w - padR, yZero); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = isNight ? "#ffb000" : "#07121a"; ctx.font = "bold 9px monospace"; ctx.textAlign = "right";
-        ctx.fillText(`${maxVal.toFixed(1)}m`, padL - 4, padT + 7);
-        ctx.fillText(`${minVal.toFixed(1)}m`, padL - 4, h - padB);
-
-        const ptsXY = series.map((s, idx) => ({
-          x: series.length === 1 ? padL + plotW / 2 : padL + (idx / (series.length - 1)) * plotW,
-          y: yOf(s.valor_m), label: s.codigo, val: s.valor_m
-        }));
-
+        ctx.fillText(`${maxVal.toFixed(1)}m`, padL - 4, padT + 7); ctx.fillText(`${minVal.toFixed(1)}m`, padL - 4, h - padB);
+        const ptsXY = series.map((s, idx) => ({ x: series.length === 1 ? padL + plotW / 2 : padL + (idx / (series.length - 1)) * plotW, y: yOf(s.valor_m), label: s.codigo, val: s.valor_m }));
         if (ptsXY.length >= 2) {
-          ctx.beginPath(); ctx.moveTo(ptsXY[0].x, yZero);
-          ptsXY.forEach((p) => ctx.lineTo(p.x, p.y));
+          ctx.beginPath(); ctx.moveTo(ptsXY[0].x, yZero); ptsXY.forEach((p) => ctx.lineTo(p.x, p.y));
           ctx.lineTo(ptsXY[ptsXY.length - 1].x, yZero); ctx.closePath();
-          ctx.fillStyle = isNight ? "rgba(217, 119, 6, 0.25)" : "rgba(2, 132, 199, 0.22)";
-          ctx.fill();
-
-          ctx.beginPath();
-          ptsXY.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.fillStyle = isNight ? "rgba(217, 119, 6, 0.25)" : "rgba(2, 132, 199, 0.22)"; ctx.fill();
+          ctx.beginPath(); ptsXY.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
           ctx.strokeStyle = isNight ? "#ffb000" : "#0052cc"; ctx.lineWidth = 2.2; ctx.stroke();
         }
-
         ctx.textAlign = "center";
         ptsXY.forEach((p, idx) => {
-          ctx.fillStyle = p.val < 0 ? "#0284c7" : "#ea580c";
-          ctx.beginPath(); ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = p.val < 0 ? "#0284c7" : "#ea580c"; ctx.beginPath(); ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
           if (ptsXY.length <= 8 || idx === 0 || idx === ptsXY.length - 1 || idx % Math.ceil(ptsXY.length / 5) === 0) {
-            ctx.fillStyle = isNight ? "#ffd27d" : "#07121a"; ctx.font = "bold 9px monospace";
-            ctx.fillText(p.label.slice(0, 7), p.x, h - 6);
+            ctx.fillStyle = isNight ? "#ffd27d" : "#07121a"; ctx.font = "bold 9px monospace"; ctx.fillText(p.label.slice(0, 7), p.x, h - 6);
           }
         });
       }
@@ -3223,7 +2325,6 @@
         const led = document.getElementById("gpsLed"), statusShortEl = document.getElementById("gpsStatusShort");
         const accEl = document.getElementById("accReadout"), statusWrap = document.getElementById("signalStatusWrap");
         const cogEl = document.getElementById("cogReadout"), spdEl = document.getElementById("speedReadout"), coordEl = document.getElementById("coordReadout");
-
         led.className = "brand-led"; statusWrap.className = "lcd-cell";
         if (state.gpsMode === "real") { led.classList.add("live"); statusShortEl.textContent = "GPS OK"; }
         else if (state.gpsMode === "sim") { led.classList.add("sim"); statusShortEl.textContent = "SIM"; }
@@ -3240,15 +2341,10 @@
             else if (acc <= 25) { statusWrap.classList.add("acc-fair"); bars.forEach((b, idx) => b.setAttribute("opacity", idx < 3 ? "1" : "0.25")); }
             else { statusWrap.classList.add("acc-poor"); bars.forEach((b, idx) => b.setAttribute("opacity", idx < 1 ? "1" : "0.25")); }
           } else { accEl.textContent = "N/D"; }
-
-          cogEl.textContent = pos.heading !== null && !Number.isNaN(pos.heading)
-            ? `${String(Math.round(pos.heading)).padStart(3, "0")}° ${getCompassCardinal(Math.round(pos.heading))}`
-            : "---° ---";
-          spdEl.textContent = formatSpeed(pos.speed || 0);
-          coordEl.value = formatCoords(pos.lat, pos.lon);
+          cogEl.textContent = pos.heading !== null && !Number.isNaN(pos.heading) ? `${String(Math.round(pos.heading)).padStart(3, "0")}° ${getCompassCardinal(Math.round(pos.heading))}` : "---° ---";
+          spdEl.textContent = formatSpeed(pos.speed || 0); coordEl.value = formatCoords(pos.lat, pos.lon);
         } else {
-          bars.forEach((b) => b.setAttribute("opacity", "0.25"));
-          accEl.textContent = "-- m"; cogEl.textContent = "---° ---"; spdEl.textContent = formatSpeed(0);
+          bars.forEach((b) => b.setAttribute("opacity", "0.25")); accEl.textContent = "-- m"; cogEl.textContent = "---° ---"; spdEl.textContent = formatSpeed(0);
           coordEl.value = state.gpsMode === "blocked" || state.gpsMode === "error" ? "GPS no disponible — cambia a SIM" : "Esperando fijación GPS...";
         }
       }
@@ -3262,7 +2358,6 @@
         const dot = document.getElementById("recDot"), lbl = document.getElementById("trackStatusLabel");
         const quickBtns = document.getElementById("tripQuickBtns"), pauseBtn = document.getElementById("btnHudPauseResume");
         const mainBtn = document.getElementById("btnTrackMain"), mainLbl = document.getElementById("trackBtnLabel");
-
         dot.className = "rec-dot"; mainBtn.classList.remove("btn-track-rec", "btn-track-pause");
         if (state.trackStatus === "recording") {
           dot.classList.add("recording"); lbl.textContent = "GRABANDO TRACK"; quickBtns.style.display = "flex";
@@ -3272,62 +2367,43 @@
           pauseBtn.textContent = "REANUDAR"; mainBtn.classList.add("btn-track-pause"); mainLbl.textContent = "REANUDAR";
         } else {
           lbl.textContent = state.activeTrack.length > 0 ? "TRACK DETENIDO" : "TRACK LISTO";
-          quickBtns.style.display = state.activeTrack.length > 0 ? "flex" : "none";
-          mainLbl.textContent = "TRACK";
+          quickBtns.style.display = state.activeTrack.length > 0 ? "flex" : "none"; mainLbl.textContent = "TRACK";
         }
-
         const mn = state.trackDistanceKm / 1.852;
         document.getElementById("hudDist").textContent = `${state.trackDistanceKm.toFixed(2)} km (${mn.toFixed(2)} mn)`;
         let liveDuration = state.trackDurationMs;
         if (state.trackStatus === "recording" && state.lastTrackTickMs) liveDuration += (Date.now() - state.lastTrackTickMs);
         document.getElementById("hudDuration").textContent = formatDuration(liveDuration);
-
         const avgMps = liveDuration > 0 ? (state.trackDistanceKm * 1000) / (liveDuration / 1000) : 0;
         const unitDiv = state.speedUnit === "kmh" ? 3.6 : 1.943844, unitTxt = state.speedUnit === "kmh" ? "km/h" : "kn";
         document.getElementById("hudSpeeds").textContent = `${(avgMps * unitDiv).toFixed(1)} / ${(state.trackMaxSpeedMps * unitDiv).toFixed(1)} ${unitTxt}`;
         document.getElementById("hudVertices").textContent = `${state.activeTrack.length} pts`;
-
         const areaHtml = state.activeTrack.length >= 3 ? `<br/>Área de polígono (cierre): <b>${formatArea(calcPolygonAreaM2(state.activeTrack))}</b>` : "";
         document.getElementById("trackDrawerStats").innerHTML = `Estado: <b>${lbl.textContent}</b><br/>Distancia: <b>${state.trackDistanceKm.toFixed(3)} km</b> (${mn.toFixed(2)} mn)<br/>Duración activa: <b>${formatDuration(liveDuration)}</b><br/>Vértices: <b>${state.activeTrack.length}</b>${areaHtml}`;
-
         const recentEl = document.getElementById("recentVerticesList");
-        recentEl.innerHTML = state.activeTrack.length === 0
-          ? "Aún no hay vértices grabados."
-          : state.activeTrack.slice(-5).reverse().map((p, idx) => `#${state.activeTrack.length - idx} · ${formatCoords(p.lat, p.lon)} · ${formatLocalClockHMS(p.timestamp)}`).join("<br/>");
+        recentEl.innerHTML = state.activeTrack.length === 0 ? "Aún no hay vértices grabados." : state.activeTrack.slice(-5).reverse().map((p, idx) => `#${state.activeTrack.length - idx} · ${formatCoords(p.lat, p.lon)} · ${formatLocalClockHMS(p.timestamp)}`).join("<br/>");
         drawDepthProfile();
       }
 
       function renderWaypointsList() {
         document.getElementById("wptCountBadge").textContent = state.waypoints.length;
-        const container = document.getElementById("wptListContainer");
-        const q = document.getElementById("wptSearchInput").value.trim().toLowerCase(), catFilter = document.getElementById("wptCatFilter").value;
+        const container = document.getElementById("wptListContainer"), q = document.getElementById("wptSearchInput").value.trim().toLowerCase(), catFilter = document.getElementById("wptCatFilter").value;
         const filtered = state.waypoints.filter((w) => {
           const etiqStr = w.etiqueta_texto || (Array.isArray(w.etiquetas) ? w.etiquetas.join(" + ") : "");
           const noteStr = w.comentarios ?? w.notes ?? "";
-          return (catFilter === "ALL" || w.category === catFilter) && (
-            !q ||
-            w.name.toLowerCase().includes(q) ||
-            (w.perfil && w.perfil.toLowerCase().includes(q)) ||
-            (etiqStr && etiqStr.toLowerCase().includes(q)) ||
-            (noteStr && noteStr.toLowerCase().includes(q)) ||
-            (w.temp && w.temp.toLowerCase().includes(q))
-          );
+          return (catFilter === "ALL" || w.category === catFilter) && (!q || w.name.toLowerCase().includes(q) || (w.perfil && w.perfil.toLowerCase().includes(q)) || (etiqStr && etiqStr.toLowerCase().includes(q)) || (noteStr && noteStr.toLowerCase().includes(q)) || (w.temp && w.temp.toLowerCase().includes(q)));
         });
         if (filtered.length === 0) {
-          container.innerHTML = `<div class="item-card"><div class="item-meta">No hay waypoints que coincidan. Usa <b>MARCAR</b>, toca el mapa o <b>IMPORTAR</b>.</div></div>`;
-          return;
+          container.innerHTML = `<div class="item-card"><div class="item-meta">No hay waypoints que coincidan. Usa <b>MARCAR</b>, toca el mapa o <b>IMPORTAR</b>.</div></div>`; return;
         }
         container.innerHTML = "";
         filtered.forEach((w) => {
-          const cat = getCategoryById(w.category), card = document.createElement("div");
-          card.className = "item-card";
+          const cat = getCategoryById(w.category), card = document.createElement("div"); card.className = "item-card";
           const navDistHtml = state.currentPos ? (() => {
-            const dKm = calcDistanceKm(state.currentPos.lat, state.currentPos.lon, w.lat, w.lon);
-            const brg = calcBearingDeg(state.currentPos.lat, state.currentPos.lon, w.lat, w.lon);
+            const dKm = calcDistanceKm(state.currentPos.lat, state.currentPos.lon, w.lat, w.lon), brg = calcBearingDeg(state.currentPos.lat, state.currentPos.lon, w.lat, w.lon);
             return `<span> · <b>${formatDistanceShort(dKm)}</b> (${Math.round(brg)}° ${getCompassCardinal(brg)})</span>`;
           })() : "";
-          const metaBits = [];
-          const etiqStr = w.etiqueta_texto || (Array.isArray(w.etiquetas) ? w.etiquetas.join(" + ") : "");
+          const metaBits = [], etiqStr = w.etiqueta_texto || (Array.isArray(w.etiquetas) ? w.etiquetas.join(" + ") : "");
           if (w.perfil) metaBits.push(`Perfil: ${escapeHtml(w.perfil)}`);
           if (etiqStr) metaBits.push(`Etiquetas: ${escapeHtml(etiqStr)}`);
           if (w.depth !== null && w.depth !== undefined && w.depth !== "") metaBits.push(`Prof/Cota: ${w.depth} m`);
@@ -3348,8 +2424,7 @@
       function renderHistoryList() {
         const container = document.getElementById("historyListContainer");
         if (state.history.length === 0) {
-          container.innerHTML = `<div class="item-card"><div class="item-meta">Aún no hay salidas guardadas. Inicia un track y pulsa <b>DETENER Y GUARDAR</b> o importa GPX/GeoJSON/CSV.</div></div>`;
-          return;
+          container.innerHTML = `<div class="item-card"><div class="item-meta">Aún no hay salidas guardadas. Inicia un track y pulsa <b>DETENER Y GUARDAR</b> o importa GPX/GeoJSON/CSV.</div></div>`; return;
         }
         container.innerHTML = "";
         state.history.forEach((sess) => {
@@ -3366,8 +2441,7 @@
           card.querySelector('[data-act="del"]').addEventListener("click", () => {
             if (!confirm(`¿Eliminar "${sess.name}" del historial?`)) return;
             if (state.loadedHistoryOverlayId === sess.id && historyOverlayPolyline) { historyOverlayPolyline.setLatLngs([]); state.loadedHistoryOverlayId = null; }
-            state.history = state.history.filter((h) => h.id !== sess.id);
-            saveHistory(); renderHistoryList();
+            state.history = state.history.filter((h) => h.id !== sess.id); saveHistory(); renderHistoryList();
           });
           container.appendChild(card);
         });
@@ -3375,39 +2449,25 @@
 
       function toggleHistoryOverlay(sess) {
         if (state.loadedHistoryOverlayId === sess.id) {
-          state.loadedHistoryOverlayId = null;
-          if (historyOverlayPolyline) historyOverlayPolyline.setLatLngs([]);
-          renderHistoryList(); return;
+          state.loadedHistoryOverlayId = null; if (historyOverlayPolyline) historyOverlayPolyline.setLatLngs([]); renderHistoryList(); return;
         }
         state.loadedHistoryOverlayId = sess.id;
         if (isLeafletAvailable && mapEngine && historyOverlayPolyline) {
-          const latlngs = sess.points.map((p) => [p.lat, p.lon]);
-          historyOverlayPolyline.setLatLngs(latlngs);
+          const latlngs = sess.points.map((p) => [p.lat, p.lon]); historyOverlayPolyline.setLatLngs(latlngs);
           state.followMe = false; updateCenterButtonUI();
           if (latlngs.length > 0) mapEngine.fitBounds(historyOverlayPolyline.getBounds(), { padding: [40, 40] });
         }
         renderHistoryList(); closeDrawer(); showToast(`Mostrando track histórico: ${sess.name}`);
       }
 
-      function registerPWAWorker() {
-        if ("serviceWorker" in navigator && window.isSecureContext) {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        }
-      }
-
-      function dismissSplashScreen() {
-        const splash = document.getElementById("appSplash");
-        if (!splash) return;
-        setTimeout(() => splash.classList.add("hidden"), 450);
-      }
+      function registerPWAWorker() { if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+      function dismissSplashScreen() { const splash = document.getElementById("appSplash"); if (!splash) return; setTimeout(() => splash.classList.add("hidden"), 450); }
 
       function applyTheme(theme) {
         state.theme = theme; document.documentElement.setAttribute("data-theme", theme);
         document.getElementById("themeBtnText").textContent = theme === "night" ? "☾ NOCHE" : "☀ DÍA";
-        if (offlineGridLayer) offlineGridLayer.redraw();
-        if (fallbackCanvas) drawFallbackCanvas();
-        drawDepthProfile();
-        saveState();
+        if (offlineGridLayer) offlineGridLayer.redraw(); if (fallbackCanvas) drawFallbackCanvas();
+        drawDepthProfile(); saveState();
       }
 
       function updateCenterButtonUI() {
@@ -3422,11 +2482,7 @@
         document.getElementById("map").style.cursor = state.tapMarkMode ? "crosshair" : "";
       }
 
-      function openDrawer(tabName = null) {
-        document.getElementById("gpsDrawer").classList.add("open");
-        if (tabName) switchDrawerTab(tabName);
-        drawDepthProfile();
-      }
+      function openDrawer(tabName = null) { document.getElementById("gpsDrawer").classList.add("open"); if (tabName) switchDrawerTab(tabName); drawDepthProfile(); }
       function closeDrawer() { document.getElementById("gpsDrawer").classList.remove("open"); }
       function switchDrawerTab(tabName) {
         document.querySelectorAll(".drawer-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
@@ -3440,8 +2496,7 @@
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+        if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
       }
 
       function bindEvents() {
@@ -3462,8 +2517,7 @@
             if (!state.waypoints.some((w) => w.name === s.name)) {
               state.waypoints.push({
                 id: `wpt_sim_${s.name}_${Date.now()}`, name: s.name, category: s.category, color: getCategoryById(s.category).color,
-                perfil_id: s.perfil_id || "costero", perfil: s.perfil || "Costero",
-                etiquetas: s.etiquetas || [], etiqueta_texto: (s.etiquetas || []).join(" + "),
+                perfil_id: s.perfil_id || "costero", perfil: s.perfil || "Costero", etiquetas: s.etiquetas || [], etiqueta_texto: (s.etiquetas || []).join(" + "),
                 lat: s.lat, lon: s.lon, alt: 0, accuracy: 3.0, depth: s.depth, temp: s.temp, notes: s.notes, comentarios: s.notes, timestamp: toLocalISOString()
               });
               added++;
@@ -3473,17 +2527,12 @@
           showToast(added > 0 ? `${added} estaciones en Bahía de Ilo y Punta Coles cargadas.` : "Las estaciones de muestra ya están en el mapa.");
         });
 
-        document.getElementById("btnDrawerToggle").addEventListener("click", () => {
-          const drawer = document.getElementById("gpsDrawer");
-          if (drawer.classList.contains("open")) closeDrawer(); else openDrawer();
-        });
+        document.getElementById("btnDrawerToggle").addEventListener("click", () => { const drawer = document.getElementById("gpsDrawer"); if (drawer.classList.contains("open")) closeDrawer(); else openDrawer(); });
         document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
 
         const importInput = document.getElementById("importFileInput");
         document.getElementById("btnImportData").addEventListener("click", () => importInput.click());
-        importInput.addEventListener("change", (e) => {
-          if (e.target.files && e.target.files[0]) { handleImportFile(e.target.files[0]); importInput.value = ""; }
-        });
+        importInput.addEventListener("change", (e) => { if (e.target.files && e.target.files[0]) { handleImportFile(e.target.files[0]); importInput.value = ""; } });
 
         document.querySelectorAll(".drawer-tab").forEach((tab) => tab.addEventListener("click", () => switchDrawerTab(tab.dataset.tab)));
 
@@ -3493,8 +2542,7 @@
           updateTopTelemetryUI(); updateTrackHUD(); saveState();
         });
 
-        const fmtSel = document.getElementById("coordFormatSelect");
-        fmtSel.value = state.coordFormat;
+        const fmtSel = document.getElementById("coordFormatSelect"); fmtSel.value = state.coordFormat;
         fmtSel.addEventListener("change", () => { state.coordFormat = fmtSel.value; updateTopTelemetryUI(); renderWaypointsList(); saveState(); });
 
         const copyBtn = document.getElementById("btnCopyCoords"), coordInputEl = document.getElementById("coordReadout");
@@ -3507,10 +2555,7 @@
           }, () => { coordInputEl.focus(); coordInputEl.select(); coordInputEl.setSelectionRange(0, txt.length); showToast("Texto seleccionado: mantén pulsado y toca Copiar."); });
         });
 
-        document.getElementById("btnToggleTripDetails").addEventListener("click", () => {
-          const wrap = document.getElementById("tripMetricsWrap");
-          wrap.style.display = wrap.style.display === "none" ? "block" : "none";
-        });
+        document.getElementById("btnToggleTripDetails").addEventListener("click", () => { const wrap = document.getElementById("tripMetricsWrap"); wrap.style.display = wrap.style.display === "none" ? "block" : "none"; });
         document.getElementById("btnHudPauseResume").addEventListener("click", () => { if (state.trackStatus === "recording") pauseTrack(); else startOrResumeTrack(); });
         document.getElementById("btnHudStopSave").addEventListener("click", stopAndSaveTrack);
         document.getElementById("btnHudClear").addEventListener("click", () => clearActiveTrack(true));
@@ -3566,34 +2611,20 @@
         document.getElementById("wptLonInput").addEventListener("input", syncModalCoordPreview);
 
         const wptNameInput = document.getElementById("wptNameInput");
-        wptNameInput.addEventListener("input", () => {
-          wptNameInput.dataset.userEdited = wptNameInput.value.trim() === "" ? "false" : "true";
-        });
+        wptNameInput.addEventListener("input", () => { wptNameInput.dataset.userEdited = wptNameInput.value.trim() === "" ? "false" : "true"; });
 
         document.getElementById("wptProfileSelect").addEventListener("change", (e) => {
-          selectedProfileChips.clear();
-          syncProfileSelector(e.target.value, { desiredCatId: null, updateColor: true, rebuildCats: true });
-          refreshAutoWaypointCodeIfNeeded();
+          selectedProfileChips.clear(); syncProfileSelector(e.target.value, { desiredCatId: null, updateColor: true, rebuildCats: true }); refreshAutoWaypointCodeIfNeeded();
         });
 
-        document.getElementById("btnClearProfileChips").addEventListener("click", () => {
-          selectedProfileChips.clear();
-          renderProfileChipsUI();
-          refreshAutoWaypointCodeIfNeeded();
-        });
+        document.getElementById("btnClearProfileChips").addEventListener("click", () => { selectedProfileChips.clear(); renderProfileChipsUI(); refreshAutoWaypointCodeIfNeeded(); });
 
         document.getElementById("wptCatSelect").addEventListener("change", (e) => {
-          const catObj = getCategoryById(e.target.value);
-          selectedSwatchColor = catObj.color;
-          renderSwatches();
-          refreshAutoWaypointCodeIfNeeded();
+          const catObj = getCategoryById(e.target.value); selectedSwatchColor = catObj.color; renderSwatches(); refreshAutoWaypointCodeIfNeeded();
         });
 
         document.querySelectorAll("#quickObsChips .chip-btn").forEach((chip) => {
-          chip.addEventListener("click", () => {
-            const input = document.getElementById("wptTempInput");
-            input.value = input.value ? `${input.value} · ${chip.dataset.chip}` : chip.dataset.chip;
-          });
+          chip.addEventListener("click", () => { const input = document.getElementById("wptTempInput"); input.value = input.value ? `${input.value} · ${chip.dataset.chip}` : chip.dataset.chip; });
         });
 
         document.getElementById("wptForm").addEventListener("submit", saveWaypointFromModal);
@@ -3601,33 +2632,20 @@
         document.getElementById("wptCatFilter").addEventListener("change", renderWaypointsList);
         document.addEventListener("visibilitychange", syncWakeLock);
 
-        window.addEventListener("resize", () => {
-          if (state.waypoints.length > 0) renderWaypointsOnMap();
-        });
-
+        window.addEventListener("resize", () => { if (state.waypoints.length > 0) renderWaypointsOnMap(); });
         window.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") {
-            closeModal("modalWaypoint"); closeModal("modalLayers"); closeModal("modalExport"); closeDrawer();
-            if (state.tapMarkMode) toggleTapMarkMode(false);
-          }
+          if (e.key === "Escape") { closeModal("modalWaypoint"); closeModal("modalLayers"); closeModal("modalExport"); closeDrawer(); if (state.tapMarkMode) toggleTapMarkMode(false); }
         });
       }
 
       function init() {
-        registerPWAWorker();
-        loadPersistedData();
-        populateCategorySelects();
-        populateProfileSelect();
+        registerPWAWorker(); loadPersistedData(); populateCategorySelects(); populateProfileSelect();
         syncProfileSelector(activeProfileKey, { desiredCatId: null, updateColor: true, rebuildCats: true });
-        applyTheme(state.theme);
-        document.getElementById("speedUnitBadge").textContent = state.speedUnit === "kn" ? "KN ⇄" : "KM/H ⇄";
-        initMap(); bindEvents();
-        updateCenterButtonUI(); updateTopTelemetryUI(); updateTrackHUD();
+        applyTheme(state.theme); document.getElementById("speedUnitBadge").textContent = state.speedUnit === "kn" ? "KN ⇄" : "KM/H ⇄";
+        initMap(); bindEvents(); updateCenterButtonUI(); updateTopTelemetryUI(); updateTrackHUD();
         renderWaypointsList(); renderHistoryList(); updateGotoNavigationUI(); drawDepthProfile();
-        updateClocks();
-        setInterval(() => { updateClocks(); if (state.trackStatus === "recording") updateTrackHUD(); }, 1000);
-        startRealGPS();
-        dismissSplashScreen();
+        updateClocks(); setInterval(() => { updateClocks(); if (state.trackStatus === "recording") updateTrackHUD(); }, 1000);
+        startRealGPS(); dismissSplashScreen();
       }
 
       document.addEventListener("DOMContentLoaded", init);
