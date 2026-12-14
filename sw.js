@@ -1,22 +1,28 @@
-const CACHE_NAME = "bionav-gps-v1.0.1";
-const TILE_CACHE_NAME = "bionav-tiles-v1";
+/**
+ * BioNav GPS Marino — Service Worker (Offline-First)
+ * Autor: Aldrin Monroy Rospigliosi, Ilo - Perú
+ * Estándar geodésico: WGS84
+ */
 
-const APP_SHELL = [
+const CACHE_VERSION = "bionav-gps-v1.0.2";
+const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
+const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+
+const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css",
-  "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js",
-  "https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"
+  "./manifest.webmanifest",
+  "./profiles.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(CACHE_NAME)
+      .open(APP_SHELL_CACHE)
       .then((cache) =>
         Promise.allSettled(
-          APP_SHELL.map((url) =>
-            cache.add(new Request(url, { cache: "reload" })).catch(() => null)
+          PRECACHE_ASSETS.map((url) =>
+            cache.add(new Request(url, { cache: "reload" }))
           )
         )
       )
@@ -25,14 +31,15 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const validCaches = [CACHE_NAME, TILE_CACHE_NAME];
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => !validCaches.includes(key))
+            .filter(
+              (key) => key !== APP_SHELL_CACHE && key !== RUNTIME_CACHE
+            )
             .map((key) => caches.delete(key))
         )
       )
@@ -40,90 +47,71 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function isMapTileRequest(urlObj) {
-  const host = urlObj.hostname;
-  return (
-    host.includes("tile.openstreetmap.org") ||
-    host.includes("arcgisonline.com") ||
-    /\/tile\/\d+\/\d+\/\d+/i.test(urlObj.pathname)
-  );
-}
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
+  const { request } = event;
 
-  const url = new URL(req.url);
+  if (request.method !== "GET") return;
 
-  // 1. Tiles de mapa: intentar red con timeout corto y caer a caché o 204 sin bloquear
-  if (isMapTileRequest(url)) {
+  const url = new URL(request.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  // Navegación HTML: network-first con respaldo inmediato en caché offline
+  if (request.mode === "navigate") {
     event.respondWith(
-      (async () => {
-        const tileCache = await caches.open(TILE_CACHE_NAME);
-        const cachedTile = await tileCache.match(req);
-
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3500);
-          const netRes = await fetch(req, { signal: controller.signal });
-          clearTimeout(timer);
-
-          if (netRes && netRes.ok) {
-            tileCache.put(req, netRes.clone()).catch(() => null);
-            return netRes;
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(APP_SHELL_CACHE).then((cache) => cache.put("./index.html", copy));
           }
-        } catch (err) {
-          // Sin red o timeout en campo/mar
-        }
-
-        if (cachedTile) return cachedTile;
-        return new Response("", { status: 204, statusText: "Offline Tile" });
-      })()
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match("./index.html"))
+        )
     );
     return;
   }
 
-  // 2. Navegación de página: network-first con fallback a index.html cacheado
-  if (req.mode === "navigate") {
+  // Archivos propios de la app: cache-first con actualización en segundo plano (stale-while-revalidate)
+  if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy)).catch(() => null);
-          }
-          return res;
-        })
-        .catch(async () => {
-          const cached = await caches.match("./index.html");
-          return cached || caches.match("./");
-        })
+      caches.match(request).then((cached) => {
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(APP_SHELL_CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+
+        return cached || networkFetch;
+      })
     );
     return;
   }
 
-  // 3. Recursos estáticos y librerías: cache-first con actualización en segundo plano
+  // Recursos externos (p. ej. teselas o librerías): caché en tiempo de ejecución para uso sin señal
   event.respondWith(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(req);
-
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && (res.ok || res.type === "opaque")) {
-            cache.put(req, res.clone()).catch(() => null);
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request)
+        .then((response) => {
+          if (response && (response.ok || response.type === "opaque")) {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
           }
-          return res;
+          return response;
         })
-        .catch(() => null);
-
-      if (cached) {
-        networkFetch;
-        return cached;
-      }
-
-      const fresh = await networkFetch;
-      return fresh || new Response("Recurso no disponible sin conexión", { status: 503 });
-    })()
+        .catch(() => cached);
+    })
   );
 });
