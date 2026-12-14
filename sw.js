@@ -1,86 +1,117 @@
-const CACHE_NAME = "bionav-gps-marino-v13";
-const TILES_CACHE_NAME = "bionav-map-tiles-v1";
+/**
+ * BioNav GPS Marino — Service Worker (Offline-First)
+ * Autor: Aldrin Monroy Rospigliosi, Ilo - Perú
+ * Estándar geodésico: WGS84
+ */
 
-const APP_SHELL = [
+const CACHE_VERSION = "bionav-gps-v1.0.0";
+const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
+const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+
+const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./profiles.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./profiles.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .catch(() => {})
+    caches
+      .open(APP_SHELL_CACHE)
+      .then((cache) =>
+        Promise.allSettled(
+          PRECACHE_ASSETS.map((url) =>
+            cache.add(new Request(url, { cache: "reload" }))
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  const validCaches = [CACHE_NAME, TILES_CACHE_NAME];
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => !validCaches.includes(key))
-          .map((key) => caches.delete(key))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter(
+              (key) => key !== APP_SHELL_CACHE && key !== RUNTIME_CACHE
+            )
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-function isMapTileRequest(url) {
-  return (
-    url.hostname.includes("tile.openstreetmap.org") ||
-    url.hostname.includes("arcgisonline.com") ||
-    url.pathname.includes("/tile/")
-  );
-}
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
+  const { request } = event;
 
-  const url = new URL(req.url);
+  if (request.method !== "GET") return;
 
-  if (isMapTileRequest(url)) {
+  const url = new URL(request.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  // Navegación HTML: network-first con respaldo inmediato en caché offline
+  if (request.mode === "navigate") {
     event.respondWith(
-      caches.open(TILES_CACHE_NAME).then(async (tileCache) => {
-        const cachedTile = await tileCache.match(req);
-        if (cachedTile) {
-          return cachedTile;
-        }
-        try {
-          const netRes = await fetch(req);
-          if (netRes && (netRes.ok || netRes.type === "opaque")) {
-            tileCache.put(req, netRes.clone()).catch(() => {});
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(APP_SHELL_CACHE).then((cache) => cache.put("./index.html", copy));
           }
-          return netRes;
-        } catch (err) {
-          return Response.error();
-        }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match("./index.html"))
+        )
+    );
+    return;
+  }
+
+  // Archivos propios de la app: cache-first con actualización en segundo plano (stale-while-revalidate)
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(APP_SHELL_CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+
+        return cached || networkFetch;
       })
     );
     return;
   }
 
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req)
-          .then((netRes) => {
-            if (netRes && netRes.ok) {
-              const copy = netRes.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-            }
-            return netRes;
-          })
-          .catch(() => caches.match("./index.html"));
-      })
-    );
-  }
+  // Recursos externos (p. ej. teselas o librerías): caché en tiempo de ejecución para uso sin señal
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request)
+        .then((response) => {
+          if (response && (response.ok || response.type === "opaque")) {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached);
+    })
+  );
 });
